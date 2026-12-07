@@ -4,8 +4,11 @@ Diese Begriffe sind im gesamten Projekt einheitlich zu verwenden: in Projektkont
 
 | Begriff | Definition | Nicht verwenden |
 |---|---|---|
+| Anmeldung | Vorgang, bei dem sich Benutzer:innen mit Benutzername und Passwort bei M2 ausweisen. | Login, Einloggen |
 | Anruf | Sprach- oder Videoverbindung in Echtzeit zwischen zwei oder mehr Benutzer:innen über das Internet. | Call, Videocall |
+| Anzeigename | Frei wählbarer, nicht eindeutiger Name, unter dem eine Benutzerin oder ein Benutzer in Chats angezeigt wird. Im Gegensatz zum Benutzernamen jederzeit änderbar. | Name, Displayname |
 | Benutzer:in | Person, die ein M2-Konto besitzt und M2 nutzt. | Nutzer, User, Kunde |
+| Benutzername | Eindeutiger, frei gewählter Name einer Benutzerin oder eines Benutzers, mit dem sie oder er sich bei M2 anmeldet und gefunden werden kann, ohne die Telefonnummer preiszugeben. | Username, Nickname |
 | Betreiber | Organisation, die M2 betreibt und für die Verarbeitung personenbezogener Daten verantwortlich ist (Verantwortlicher im Sinne der DSGVO). | Anbieter, Plattform |
 | Chat | Unterhaltung, in der Chat-Nachrichten ausgetauscht werden; entweder als Einzelchat zwischen zwei Benutzer:innen oder als Gruppenchat. | Konversation, Thread |
 | Chat-Nachricht | Einzelne Mitteilung in einem Chat, bestehend aus Text, Medien oder einer Sprachnachricht. Eine Chat-Nachricht ist keine E-Mail. | Message, Mitteilung |
@@ -19,12 +22,12 @@ Diese Begriffe sind im gesamten Projekt einheitlich zu verwenden: in Projektkont
 | Gruppenchat | Chat mit mehr als zwei Benutzer:innen, der von einer Benutzerin oder einem Benutzer erstellt wird. | Gruppe, Channel |
 | M2-Konto | Registrierung einer Benutzerin oder eines Benutzers bei M2, mit der sie oder er sich anmeldet. Zu jedem M2-Konto gehört genau ein Profil. | Account, Nutzerkonto |
 | Medien | Bilder, Videos und Dokumente, die in einem Chat geteilt werden. | Anhang, Attachment |
-| Personenbezogene Daten | Alle Informationen, die sich auf eine identifizierbare Person beziehen, z. B. Name, Telefonnummer, Profilbild. | Nutzerdaten |
-| Profil | Angaben einer Benutzerin oder eines Benutzers: Name, Telefonnummer, optional Profilbild und E-Mail-Adresse. | Nutzerprofil |
+| Passwort | Geheime Zeichenfolge, mit der sich Benutzer:innen gemeinsam mit ihrem Benutzernamen bei M2 anmelden. | Kennwort, PIN |
+| Personenbezogene Daten | Alle Informationen, die sich auf eine identifizierbare Person beziehen, z. B. Anzeigename, Benutzername, Telefonnummer, Profilbild. | Nutzerdaten |
+| Profil | Angaben einer Benutzerin oder eines Benutzers: Anzeigename, Benutzername, Telefonnummer, optional Profilbild und E-Mail-Adresse. | Nutzerprofil |
 | Push-Benachrichtigung | Hinweis auf dem Gerät über neue Chat-Nachrichten oder Anrufe, zugestellt über APNs, FCM oder Web Push. | Notification |
 | Schlüsselverwaltung | Backend-Komponente, die öffentliche Schlüssel für die Ende-zu-Ende-Verschlüsselung speichert und verteilt. | Key-Server |
 | Speech-to-Text | Funktion, die gesprochene Sprache automatisch in geschriebenen Text einer Chat-Nachricht umwandelt. | Diktierfunktion, Spracheingabe |
 | Sprachnachricht | Audioaufnahme, die als Chat-Nachricht versendet und von der Empfängerin oder dem Empfänger abgespielt wird. | Voice Message, Audio |
 | Weiterleitung als E-Mail | Versand einer ausgewählten Chat-Nachricht über ein verbundenes E-Mail-Konto als E-Mail (F-12). | Mail-Export, Teilen per Mail |
-| Web-App | Im Browser ausgeführte Version von M2. Der Prototyp wird als Web-App umgesetzt. | Anmeldung | Vorgang, bei dem sich Benutzer:innen mit Telefonnummer und Passwort bei M2 ausweisen. | Login, Einloggen |
-| Passwort | Geheime Zeichenfolge, mit der sich Benutzer:innen gemeinsam mit ihrer Telefonnummer bei M2 anmelden. | Kennwort, PIN || Webversion, Browser-App |
+| Web-App | Im Browser ausgeführte Version von M2. Der Prototyp wird als Web-App umgesetzt. | Webversion, Browser-App |
