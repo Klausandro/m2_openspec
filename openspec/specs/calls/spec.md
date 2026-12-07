@@ -1,33 +1,45 @@
 # calls Specification
 
 ## Purpose
-Über Internet, Audio-Video calls mit möglichst hoher Bild und Ton Qualität. 
+Sprach- und Videoanrufe zwischen zwei oder mehr Benutzer:innen über das Internet.
 
 ## Requirements
 
-### Requirement: Audio Call
-M2 SHALL einem Benutzer ermöglichen audio calls mit andern Benutzern auf der Seite zu starten
+### Requirement: Sprachanruf starten
+M2 SHALL Benutzer:innen ermöglichen, aus einem Chat einen Sprachanruf an alle anderen Benutzer:innen dieses Chats zu starten.
 
-Quelle: F-06 · <Anforderungsquelle>
+Quelle: F-06 · Marktrecherche (Facebook Messenger)
 
-#### Scenario: Call ausgehend 
-- **WHEN** Ein Benutzer startet einen Audio call mit einem anderen Benutzer
-- **THEN** wird der call erstellt und man bekommt eine interaktive Menüanzeige mit Einstellungen für denn call. 
+#### Scenario: Sprachanruf im Einzelchat
+- **WHEN** Benutzer:in in einem Einzelchat „Sprachanruf“ wählt
+- **THEN** zeigt M2 den Anrufbildschirm mit den Schaltflächen „Stummschalten“ und „Auflegen“ an
 
-#### Scenario: Call eingehend
-- **WHEN** Ein Benutzer wird von einem andren angerufen.
-- **THEN** bekommt man die Möglichkeit dieen anzunehmen oder abzulehnen.
+#### Scenario: Sprachanruf im Gruppenchat
+- **WHEN** Benutzer:in in einem Gruppenchat „Sprachanruf“ wählt
+- **THEN** zeigt M2 allen anderen Benutzer:innen des Gruppenchats einen eingehenden Anruf an
 
+### Requirement: Videoanruf starten
+M2 SHALL Benutzer:innen ermöglichen, aus einem Chat einen Videoanruf an alle anderen Benutzer:innen dieses Chats zu starten.
 
-### Requirement: Video Call
-M2 SHALL einem Benutzer ermöglichen video calls mit andern Benutzern auf der Seite zu starten.
+Quelle: F-06 · Marktrecherche (Facebook Messenger), Interview 2
 
-Quelle: F-06 · <Anforderungsquelle>
+#### Scenario: Videoanruf ausgehend
+- **WHEN** Benutzer:in in einem Chat „Videoanruf“ wählt
+- **THEN** zeigt M2 den Anrufbildschirm mit dem eigenen Kamerabild und den Schaltflächen „Kamera aus“, „Stummschalten“ und „Auflegen“ an
 
-#### Scenario: Call ausgehend
-- **WHEN** Ein Benutzer startet einen Video call mit einem anderen Benutzer
-- **THEN** wird der call erstellt und man bekommt eine interaktive Menüanzeige mit Einstellungen für denn call und sieht das gegenüber.
+### Requirement: Eingehenden Anruf beantworten
+M2 SHALL Benutzer:innen ermöglichen, einen eingehenden Anruf anzunehmen oder abzulehnen.
 
-#### Scenario: Call eingehend
-- **WHEN** Ein Benutzer wird von einem andren angerufen.
-- **THEN** bekommt man die Möglichkeit dieen anzunehmen oder abzulehnen.
+Quelle: F-06 · Marktrecherche (Facebook Messenger)
+
+#### Scenario: Eingehender Anruf
+- **WHEN** eine andere Benutzerin oder ein anderer Benutzer einen Anruf startet
+- **THEN** zeigt M2 den Anzeigenamen der anrufenden Person und die Schaltflächen „Annehmen“ und „Ablehnen“ an
+
+#### Scenario: Videoanruf annehmen
+- **WHEN** Benutzer:in einen eingehenden Videoanruf mit „Annehmen“ beantwortet
+- **THEN** zeigt M2 allen Benutzer:innen, die den Anruf angenommen haben, die Kamerabilder der anderen Teilnehmenden an
+
+#### Scenario: Anruf ablehnen
+- **WHEN** Benutzer:in einen eingehenden Anruf mit „Ablehnen“ beantwortet
+- **THEN** beendet M2 den Anruf für diese Benutzerin oder diesen Benutzer und zeigt der anrufenden Person den Hinweis „Anruf abgelehnt“ an
