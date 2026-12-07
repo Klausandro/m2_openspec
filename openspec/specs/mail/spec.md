@@ -1,43 +1,46 @@
 # mail Specification
 
 ## Purpose
-E-Mail Konten verbinden können, E-Mails versenden, empfangen und lesen. Chat Nachrichten als Mail senden. 
+Verbinden bestehender E-Mail-Konten mit M2, Versenden und Lesen von E-Mails sowie Weiterleitung als E-Mail.
 
 ## Requirements
 
-### Requirement: Bestehendes E-Mail Konto hinzufügen
-M2 SHALL Benutzern die Möglichkeit geben sich mit bestehenden E-Mail Konten zu verbinden um deren Mails abzufragen und zu senden. 
+### Requirement: E-Mail-Konto verbinden
+M2 SHALL Benutzer:innen ermöglichen, ein bestehendes E-Mail-Konto bei Gmail oder Outlook mit M2 zu verbinden.
 
-Quelle: F-09 · eigene Idee (Übung 1)
+Quelle: F-09 · Eigene Idee (Übung 1)
 
-#### Scenario: Konto hinzufügen
-- **WHEN** ich als Benutzer in den einstellungen auf bestehendes MAil Konto hinzufügen klicke
-- **THEN** soll ich nach angabe der login Daten diese Connection angezeigt bekommen und in denn Chats nutzen können. 
+#### Scenario: Verbindung erfolgreich
+- **WHEN** Benutzer:in in den Einstellungen „E-Mail-Konto verbinden“ wählt und dem Zugriff beim E-Mail-Provider zustimmt
+- **THEN** zeigt M2 das verbundene E-Mail-Konto in den Einstellungen an
 
-### Requirement: E-Mails versenden
-M2 SHALL die Möglichkeit geben Mails mit einer der verknüpften Mails versenden zu können.
+### Requirement: E-Mail versenden
+M2 SHALL Benutzer:innen ermöglichen, über ein verbundenes E-Mail-Konto eine E-Mail zu versenden.
 
 Quelle: F-10 · Eigene Idee (Übung 1)
 
-#### Scenario: E-Mail erstellen
-- **WHEN** Der Benutzer auf neue Email drückt 
-- **THEN** soll er ein E-Mail Form mit ziel und quell Mail bekommen und auch seinen Inhalt hinzufügen können. 
+#### Scenario: E-Mail senden
+- **WHEN** Benutzer:in ein verbundenes E-Mail-Konto als Absender wählt, Empfängeradresse, Betreff und Text eingibt und „Senden“ wählt
+- **THEN** versendet M2 die E-Mail über das gewählte verbundene E-Mail-Konto und zeigt den Hinweis „E-Mail gesendet“ an
 
-### Requirement: E-Mail empfangen
-M2 SHALL neue E-Mails anzeigen und zum lesen verfügbar machen.
+### Requirement: E-Mail lesen
+M2 SHALL Benutzer:innen ermöglichen, eingehende E-Mails ihrer verbundenen E-Mail-Konten in M2 zu lesen.
 
 Quelle: F-11 · Eigene Idee (Übung 1)
 
-#### Scenario: E-Mail lesen 
-- **WHEN** Benutzer eine neue E-Mail bekommt 
-- **THEN** soll er diese öffnen können und deren inhalt lesen können
+#### Scenario: Neue E-Mail eingegangen
+- **WHEN** in einem verbundenen E-Mail-Konto eine neue E-Mail eingeht
+- **THEN** zeigt M2 die E-Mail in der E-Mail-Liste als ungelesen an
 
+#### Scenario: E-Mail öffnen
+- **WHEN** Benutzer:in eine E-Mail in der E-Mail-Liste auswählt
+- **THEN** zeigt M2 Absender, Betreff und Inhalt der E-Mail an
 
-### Requirement: Chat-Nachtichten weiterleiten als Mail
-M2 SHALL wenn der Benutzer eine E-Mail verknüpft hat die Möglichkeit geben eine Chat Nachticht als E-Mail zu versenden.
+### Requirement: Weiterleitung als E-Mail
+M2 SHALL Benutzer:innen ermöglichen, eine Chat-Nachricht über ein verbundenes E-Mail-Konto als E-Mail weiterzuleiten.
 
 Quelle: F-12 · Eigene Idee (Übung 1)
 
-#### Scenario: Chat Meddage
-- **WHEN** Benutzer eine Nachticht als E-Mail weitersenden will
-- **THEN** drückt er einfach auf diese und bekommt ein aktionsmenü dafür
+#### Scenario: Chat-Nachricht weiterleiten
+- **WHEN** Benutzer:in bei einer Chat-Nachricht „Als E-Mail weiterleiten“ wählt
+- **THEN** öffnet M2 einen E-Mail-Entwurf, der den Text der Chat-Nachricht enthält
