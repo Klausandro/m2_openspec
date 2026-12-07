@@ -5,7 +5,7 @@ Diese Begriffe sind im gesamten Projekt einheitlich zu verwenden: in Projektkont
 | Begriff | Definition | Nicht verwenden |
 |---|---|---|
 | Anmeldung | Vorgang, bei dem sich Benutzer:innen mit Benutzername und Passwort bei M2 ausweisen. | Login, Einloggen |
-| Anruf | Sprach- oder Videoverbindung in Echtzeit zwischen zwei oder mehr Benutzer:innen über das Internet. | Call, Videocall |
+| Anruf | Sprachanruf oder Videoanruf in Echtzeit zwischen zwei oder mehr Benutzer:innen über das Internet. | Call, Videocall |
 | Anzeigename | Frei wählbarer, nicht eindeutiger Name, unter dem eine Benutzerin oder ein Benutzer in Chats angezeigt wird. Im Gegensatz zum Benutzernamen jederzeit änderbar. | Name, Displayname |
 | Benutzer:in | Person, die ein M2-Konto besitzt und M2 nutzt. | Nutzer, User, Kunde |
 | Benutzername | Eindeutiger, frei gewählter Name einer Benutzerin oder eines Benutzers, mit dem sie oder er sich bei M2 anmeldet und gefunden werden kann, ohne die Telefonnummer preiszugeben. | Username, Nickname |
