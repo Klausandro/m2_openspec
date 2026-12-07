@@ -26,4 +26,5 @@ Diese Begriffe sind im gesamten Projekt einheitlich zu verwenden: in Projektkont
 | Speech-to-Text | Funktion, die gesprochene Sprache automatisch in geschriebenen Text einer Chat-Nachricht umwandelt. | Diktierfunktion, Spracheingabe |
 | Sprachnachricht | Audioaufnahme, die als Chat-Nachricht versendet und von der Empfängerin oder dem Empfänger abgespielt wird. | Voice Message, Audio |
 | Weiterleitung als E-Mail | Versand einer ausgewählten Chat-Nachricht über ein verbundenes E-Mail-Konto als E-Mail (F-12). | Mail-Export, Teilen per Mail |
-| Web-App | Im Browser ausgeführte Version von M2. Der Prototyp wird als Web-App umgesetzt. | Webversion, Browser-App |
+| Web-App | Im Browser ausgeführte Version von M2. Der Prototyp wird als Web-App umgesetzt. | Anmeldung | Vorgang, bei dem sich Benutzer:innen mit Telefonnummer und Passwort bei M2 ausweisen. | Login, Einloggen |
+| Passwort | Geheime Zeichenfolge, mit der sich Benutzer:innen gemeinsam mit ihrer Telefonnummer bei M2 anmelden. | Kennwort, PIN || Webversion, Browser-App |
