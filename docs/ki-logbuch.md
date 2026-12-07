@@ -39,11 +39,13 @@
 - openspec/config.yaml mit context (Produkt, Zielgruppe, Stakeholder, Randbedingungen, Zielplattform, Verweise) und rules für specs und proposal
 - openspec/glossary.md: 23 statt 10 Begriffe, neue Spalte „Nicht verwenden“
 - docs/uebung1-featureliste.md: F-01–F-12; Kurzbeschreibungen von der KI an das Glossar angepasst, Titel, Kano und Quellen unverändert
+- Rechtschreib- und Grammatikprüfung der Logbuch-Einträge 1 und 2
 
 **Bewertung:**
-- Hat speziell in der config.yaml eine gute Basis gelegt.
-- Hat die Tabellen aus Übung 1 ohne Probleme in Markdown umgewandelt.
+- Annahme „Prototyp als Web-App mit simuliertem Backend“ übernommen.
+- Eigene Anpassung der config.yaml (Formulierung „E-Mails in Messenger-Chat-Form“, Glossar-Verweis entfernt) nach Hinweis der KI verworfen: Glossar-Verweis ist laut Angabe Teil A.2 Pflicht, die Formulierung deckt kein Feature aus Übung 1 ab.
+- Proposal-Regel angepasst, damit die KI den Review-Abschnitt nur leer anlegt und kein Review erfindet.
 
 **Prüfung:** Inhalt der config.yaml selbst durchgelesen, bei Unklarheiten nachgefragt und Erklärungen von der KI eingeholt.
 
-**Erkenntnis:** Der Kontext in der config.yaml wird bei jedem Artefakt mitgelesen. Jede Zeile darin braucht eine Quelle aus Übung 1, sonst leitet die KI Anforderungen ohne Quelle ab.
+**Erkenntnis:** Der Kontext in der config.yaml wird bei jedem Artefakt mitgelesen. Jede Zeile darin braucht eine Quelle aus Übung 1, sonst leitet die KI Anforderungen ohne Quelle ab. Generell hat die KI meine eigenen Vorschläge die anscheinend nicht die besten waren mit guten Begründungen abgeändert und entfernt. 
