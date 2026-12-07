@@ -1,0 +1,37 @@
+schema: spec-driven
+
+context: |
+  Produkt: M2 – Message & Mail. Europäischer Instant Messenger, der Chat-Funktionen
+  mit E-Mail-Funktionen kombiniert (bestehende E-Mail-Konten verbinden, E-Mails senden,
+  empfangen und lesen, Chat-Nachrichten als E-Mail weiterleiten).
+
+  Zielgruppe: Breite Masse aller Altersgruppen, insbesondere Personen, die Messenger
+  und E-Mail regelmäßig parallel nutzen.
+
+  Stakeholder: S-01 Auftraggeber, S-02 Privatnutzer:innen, S-03 externe
+  E-Mail-Empfänger:innen, S-04 Entwicklungsteam, S-05 Admin-/Support-Team,
+  S-06 Datenschutzbeauftragte:r, S-07 Datenschutz-Aufsichtsbehörde,
+  S-08 E-Mail-Provider (Gmail, Outlook), S-09 App-Store-Betreiber,
+  S-10 EU-Hosting-Anbieter, S-11 Investor:innen, S-12 Mitbewerber.
+
+  Randbedingungen: RB-01 DSGVO (Art. 5, 6, 13, 14, 15, 16, 17, 25, 28, 32),
+  RB-02 Vorgaben der Mail-APIs, RB-03 IT-Sicherheit, RB-04 Service-Level-Agreements,
+  RB-05 Nutzungsbedingungen. Hosting ausschließlich in der EU.
+  Chat-Nachrichten werden Ende-zu-Ende-verschlüsselt.
+
+  Zielplattform: iOS und Android sowie Web-App. Der Prototyp wird als Web-App
+  mit simuliertem Backend (Mock-Daten, lokaler Speicher) umgesetzt.
+
+  Features aus Übung 1: F-01 bis F-12 (siehe docs/uebung1-featureliste.md).
+  Glossar: openspec/glossary.md. Ausschließlich diese Begriffe verwenden.
+
+rules:
+  specs:
+    - Requirements auf Deutsch mit dem Schlüsselwort SHALL formulieren
+    - Genau eine Aussage pro Requirement
+    - Jede Requirement enthält eine Zeile "Quelle:" mit Feature-ID (F-xx) und Anforderungsquelle
+    - Nur Begriffe aus openspec/glossary.md verwenden
+    - Keine vagen Begriffe wie "schnell" oder "benutzerfreundlich" ohne Messkriterium
+  proposal:
+    - Einen leeren Abschnitt "Review" mit den Feldern Reviewer:in, Datum und Änderungen anlegen; diesen Abschnitt füllt ein anderes Gruppenmitglied aus, nicht die KI
+    - Bei MODIFIED oder REMOVED Requirements die Änderung im Proposal begründen
