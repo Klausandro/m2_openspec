@@ -1,43 +1,59 @@
 # messaging Specification
 
 ## Purpose
-Benutzer können untereinander chatten und dort Bilder versenden sowie Sprachnachrichten und auch gleich Sprache in Text umwandeln. 
+Austausch von Chat-Nachrichten, Medien und Sprachnachrichten in Einzelchats und Gruppenchats sowie Diktieren von Chat-Nachrichten per Speech-to-Text.
+
 ## Requirements
 
-### Requirement: Nachtichten senden 
-M2 SHALL die Möhglichkeit geben einen Chat mit anderen Benutzern zu führen. 
+### Requirement: Chat-Nachricht senden
+M2 SHALL Benutzer:innen ermöglichen, Chat-Nachrichten an andere Benutzer:innen zu senden und von ihnen zu empfangen.
 
-Quelle: F-02 · Marktrecherche(WhatsApp)
+Quelle: F-02 · Marktrecherche (WhatsApp)
 
-#### Scenario: 1on1 
-- **WHEN** Ein Benutzer in der Suchleiste denn anderen Benutzer sucht und diesem eine NAchricht sendet 
-- **THEN** Wird ein Chatfenseter angelegt in welchem die erste NAchticht steht und der Chat wird in die Übersicht angefügt. 
-#### Scenario: Gruppe 
-- **WHEN** Ein Benutzer mehrere andere Benutzer zu einer Gruppe hinzufügt
-- **THEN** Wird ein Chatfenseter angelegt in welchem alle Benutzer als Gruppe NAchtichten austauschen können, dieser wird in die Übersicht angefügt. 
+#### Scenario: Ersten Einzelchat beginnen
+- **WHEN** Benutzer:in über die Suche eine andere Benutzerin oder einen anderen Benutzer per Benutzername findet und eine Chat-Nachricht sendet
+- **THEN** legt M2 einen Einzelchat an, zeigt die Chat-Nachricht darin an und fügt den Einzelchat in die Chat-Liste beider Benutzer:innen ein
 
-### Requirement: Bilder und Datein versenden
-M2 SHALL die Möglichkeit geben Bilder und andere Datein in den Chat zu senden, um diese mit anderen Benutzern zu teilen 
+#### Scenario: Chat-Nachricht empfangen
+- **WHEN** eine andere Benutzerin oder ein anderer Benutzer in einem bestehenden Chat eine Chat-Nachricht sendet
+- **THEN** zeigt M2 die Chat-Nachricht in diesem Chat an
 
-Quelle: F-04 · Marktrecherche(Telegram)
+### Requirement: Gruppenchat erstellen
+M2 SHALL Benutzer:innen ermöglichen, einen Gruppenchat mit mindestens zwei anderen Benutzer:innen zu erstellen.
+
+Quelle: F-03 · Marktrecherche (WhatsApp)
+
+#### Scenario: Gruppenchat anlegen
+- **WHEN** Benutzer:in „Gruppenchat erstellen“ wählt, mindestens zwei andere Benutzer:innen auswählt und bestätigt
+- **THEN** legt M2 den Gruppenchat an und fügt ihn in die Chat-Liste aller ausgewählten Benutzer:innen ein
+
+### Requirement: Medien senden
+M2 SHALL Benutzer:innen ermöglichen, Medien in einem Chat zu senden.
+
+Quelle: F-04 · Marktrecherche (Telegram)
 
 #### Scenario: Bild senden
-- **WHEN** der Benutzer wählt aus ein Bild aufzunehmen oder aus der Galerie zu senden. 
-- **THEN** geht ein Menü zum Bearbeiten des Bildes auf bevor es durch klicken auf senden, abgesendet wird. 
+- **WHEN** Benutzer:in in einem Chat ein Bild auswählt und „Senden“ wählt
+- **THEN** zeigt M2 das Bild allen Benutzer:innen des Chats im Chat an
 
-#### Scenario: Datei absenden 
-- **WHEN** der Benutzer im Chat auswählt eine Datei abzusenden
-- **THEN** soll diese hochgeladen werden und für alle im Chat abrufbar sein. 
+#### Scenario: Dokument senden
+- **WHEN** Benutzer:in in einem Chat ein Dokument auswählt und „Senden“ wählt
+- **THEN** zeigt M2 das Dokument im Chat an und ermöglicht allen Benutzer:innen des Chats, es herunterzuladen
 
-### Requirement: Sprachfeatures
-M2 SHALL soll die Möglichkeit geben Sprach input entgegen zu nehmen und zu verarbeiten.
+### Requirement: Sprachnachricht senden
+M2 SHALL Benutzer:innen ermöglichen, eine Sprachnachricht aufzunehmen und in einem Chat zu senden.
 
-Quelle: F-05 & F-07 · Interview 1
+Quelle: F-05 · Marktrecherche (WhatsApp)
 
-#### Scenario: Sprachnachricht
-- **WHEN** der Benutzer eine Sprachnachricht für sein gegenüber aufzeichnet.
-- **THEN** soll diese in den Chat gesendet werden und für andere Benutzer abhörbar sein 
+#### Scenario: Sprachnachricht senden
+- **WHEN** Benutzer:in in einem Chat eine Sprachnachricht aufnimmt und „Senden“ wählt
+- **THEN** zeigt M2 die Sprachnachricht im Chat an und ermöglicht den anderen Benutzer:innen des Chats, sie abzuspielen
 
-#### Scenario: Stimme zu text 
-- **WHEN** Der Benutzer eine Sprachnachticht in Textform sehen will oder als Eingabe nicht die Tatatur verwenden möchte
-- **THEN** wird dies automatisch zum umwandeln angeboten und kann mit einem einfachen klick angewendet werden 
+### Requirement: Chat-Nachricht diktieren
+M2 SHALL Benutzer:innen ermöglichen, den Text einer Chat-Nachricht per Speech-to-Text zu diktieren.
+
+Quelle: F-07 · Interview 1
+
+#### Scenario: Diktieren statt Tippen
+- **WHEN** Benutzer:in im Eingabefeld eines Chats „Diktieren“ wählt und spricht
+- **THEN** zeigt M2 den erkannten Text im Eingabefeld an, bevor die Chat-Nachricht gesendet wird
