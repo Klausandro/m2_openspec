@@ -49,3 +49,39 @@
 **Prüfung:** Inhalt der config.yaml selbst durchgelesen, bei Unklarheiten nachgefragt und Erklärungen von der KI eingeholt.
 
 **Erkenntnis:** Der Kontext in der config.yaml wird bei jedem Artefakt mitgelesen. Jede Zeile darin braucht eine Quelle aus Übung 1, sonst leitet die KI Anforderungen ohne Quelle ab. Generell hat die KI meine eigenen Vorschläge die anscheinend nicht die besten waren mit guten Begründungen abgeändert und entfernt. 
+
+## Eintrag 3 – 07.–08.12.2026, Erich
+
+**Werkzeug & Modell:** Claude (Claude-App), Modell Claude Opus 5.5; OpenSpec 2.3.0
+
+**Ziel:** Eigene Entwürfe aller fünf initialen Specs (account, calls, mail, messaging, privacy) von der KI auf Format, Glossar und Testbarkeit prüfen lassen; Teil A abschließen
+
+**Prompts (Auszug):**
+- „Ich hab mal eins für account gemacht, sag bitte wie schlimm es ist und ob ich das jetzt mal commiten soll“
+- „Ich würde eher sagen anmelden mit username und passwort und ich finde beim registrieren sollte auch optional die möglichkeit fürs pfp sein“
+- „Wieso nur zwei Benutzer?“
+- „Man soll eigentlich nicht nur die Möglichkeit haben, Chats als Mail weiterzuleiten, sondern ganze Mailverkehre als Chat formatiert nutzbar zu machen“
+- „Wir machen alle 5 natürlich, hier meine nächste raw version: # messaging Specification …“
+- „# privacy Specification …“ (eigener Entwurf)
+
+**Ergebnis:**
+- openspec/specs/account/spec.md: 3 Requirements mit 4 Scenarios
+- openspec/specs/calls/spec.md: 3 Requirements mit 6 Scenarios
+- openspec/specs/mail/spec.md: 4 Requirements (F-09 bis F-12) mit 5 Scenarios
+- openspec/specs/messaging/spec.md: 5 Requirements mit 7 Scenarios
+- openspec/specs/privacy/spec.md: 2 Requirements mit 3 Scenarios
+- openspec/glossary.md: Anmeldung, Anzeigename, Benutzername, Passwort, Chat-Liste und E-Mail-Liste ergänzt; Profil und Anruf angepasst
+- Stand Teil A: 17 Requirements in 5 Capabilities
+
+**Bewertung:**
+- Allgemein übernommen: Glossar-Begriffe statt „Nutzer“, „Account“, „Call“, „Mails“; eine Aussage pro Requirement; beobachtbare THEN-Ergebnisse statt „soll … können“
+- account: Vorschlag der KI (Anmeldung mit Telefonnummer) verworfen, stattdessen Benutzername und Passwort (Quelle: Marktrecherche Telegram); optionales Profilbild bei der Registrierung ergänzt; Mehrdeutigkeit zwischen „Name“ und Benutzername selbst gefunden → Begriff „Anzeigename“ eingeführt; Token als Technikdetail entfernt
+- calls: Einschränkung auf Einzelanrufe durch die KI verworfen (KI-Annahme ohne Quelle), Gruppenanrufe direkt aufgenommen; Logikfehler in meinem Entwurf korrigiert (Gegenüber erst nach Annahme sichtbar)
+- mail: „Login-Daten eingeben“ durch Zustimmung beim E-Mail-Provider ersetzt (RB-02 Mail-API-Vorgaben)
+- messaging: Zusammengefasste Requirements (F-02 mit F-03, F-05 mit F-07) in je eine Requirement pro Feature aufgeteilt; falsche Quelle bei F-05 korrigiert (Marktrecherche WhatsApp statt Interview 1); Bildbearbeitung vor dem Senden verworfen (keine Quelle in F-04)
+- privacy: Von der KI ergänzt: Requirement „Verschlüsselungshinweis anzeigen“ (abgeleitet aus F-08), damit privacy mindestens 2 Requirements hat und im Prototyp testbar ist; E2EE-Scenario über „Server enthält nur verschlüsselte Daten“ und „Empfänger:in sieht lesbaren Text“ testbar gemacht
+- Neue Idee F-13 „E-Mail-Verläufe als Chat nutzen“ von mir eingebracht, als eigenes Feature für Iteration 2 vorgemerkt
+
+**Prüfung:** Eigene Entwürfe (jeweils als Commit vor dem KI-Review) mit den überarbeiteten Versionen verglichen; Quellen mit docs/uebung1-featureliste.md abgeglichen; openspec validate --strict <Ergebnis eintragen>
+
+**Erkenntnis:** Durch das selbst schreiben der Specs immer eine von mir gemachte Basis welche dann mit KI Input gut verfeinart wurde. Upgraded die Qualität sehr und auch die Formulierungsweise. 
