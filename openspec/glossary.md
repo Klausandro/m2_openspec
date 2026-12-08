@@ -31,3 +31,5 @@ Diese Begriffe sind im gesamten Projekt einheitlich zu verwenden: in Projektkont
 | Sprachnachricht | Audioaufnahme, die als Chat-Nachricht versendet und von der Empfängerin oder dem Empfänger abgespielt wird. | Voice Message, Audio |
 | Weiterleitung als E-Mail | Versand einer ausgewählten Chat-Nachricht über ein verbundenes E-Mail-Konto als E-Mail (F-12). | Mail-Export, Teilen per Mail |
 | Web-App | Im Browser ausgeführte Version von M2. Der Prototyp wird als Web-App umgesetzt. | Webversion, Browser-App |
+| Chat-Liste | Übersicht aller Chats einer Benutzerin oder eines Benutzers. | Übersicht, Inbox, Chatfenster |
+| E-Mail-Liste | Übersicht der E-Mails aller verbundenen E-Mail-Konten einer Benutzerin oder eines Benutzers. | Posteingang, Mailbox |
