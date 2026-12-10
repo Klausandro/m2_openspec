@@ -1,6 +1,15 @@
 import { computed, inject, PLATFORM_ID, Service, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Chat, ChatNachricht, Konto, NachrichtStatus } from './models';
+import {
+  Chat,
+  ChatNachricht,
+  Email,
+  EmailChat,
+  EmailKonto,
+  EmailProvider,
+  Konto,
+  NachrichtStatus,
+} from './models';
 
 /** Ergebnis einer Registrierung. */
 export type RegistrierErgebnis = { ok: true } | { ok: false; fehler: string };
@@ -18,6 +27,11 @@ export type CodeErgebnis =
 /** Ergebnis eines Versuchs, das Passwort mit einem SMS-Code zurückzusetzen. */
 export type ResetErgebnis = { ok: true } | { ok: false; fehler: string };
 
+/** Ergebnis einer Weiterleitung einer Chat-Nachricht als E-Mail (F-12). */
+export type WeiterleitenErgebnis =
+  | { ok: true }
+  | { ok: false; fehler: string; keinKonto: boolean };
+
 const STORAGE_KEY = 'm2-prototyp';
 /** Gültigkeitsdauer des SMS-Codes in Millisekunden. */
 const CODE_GUELTIGKEIT_MS = 30_000;
@@ -26,6 +40,8 @@ interface GespeicherterZustand {
   konten: Konto[];
   chats: Chat[];
   nachrichten: ChatNachricht[];
+  emailKonten: EmailKonto[];
+  emails: Email[];
   angemeldet: string | null;
 }
 
@@ -40,6 +56,8 @@ export class MockBackend {
   private readonly _konten = signal<Konto[]>([]);
   private readonly _chats = signal<Chat[]>([]);
   private readonly _nachrichten = signal<ChatNachricht[]>([]);
+  private readonly _emailKonten = signal<EmailKonto[]>([]);
+  private readonly _emails = signal<Email[]>([]);
   private readonly _angemeldet = signal<string | null>(null);
   private readonly _online = signal(true);
 
@@ -65,6 +83,46 @@ export class MockBackend {
     return this._chats().filter((c) => c.teilnehmer.includes(ich));
   });
 
+  /** Verbundene E-Mail-Konten der angemeldeten Benutzer:in. */
+  readonly meineEmailKonten = computed<EmailKonto[]>(() => {
+    const ich = this._angemeldet();
+    if (!ich) return [];
+    return this._emailKonten().filter((k) => k.besitzer === ich);
+  });
+
+  /**
+   * E-Mail-Chats der angemeldeten Benutzer:in: alle E-Mails über ihre
+   * verbundenen E-Mail-Konten, gruppiert nach der E-Mail-Adresse der
+   * Gegenstelle und so über mehrere Konten hinweg zusammengeführt.
+   */
+  readonly meineEmailChats = computed<EmailChat[]>(() => {
+    const kontoIds = new Set(this.meineEmailKonten().map((k) => k.id));
+    if (kontoIds.size === 0) return [];
+    const gruppen = new Map<string, Email[]>();
+    for (const email of this._emails()) {
+      if (!kontoIds.has(email.kontoId)) continue;
+      const adresse = this.gegenstelle(email);
+      const liste = gruppen.get(adresse) ?? [];
+      liste.push(email);
+      gruppen.set(adresse, liste);
+    }
+    return [...gruppen.entries()]
+      .map(([adresse, emails]) => {
+        const sortiert = [...emails].sort((a, b) => a.zeitpunkt - b.zeitpunkt);
+        return {
+          adresse,
+          emails: sortiert,
+          ungelesen: sortiert.filter((e) => e.richtung === 'empfangen' && !e.gelesen).length,
+        } satisfies EmailChat;
+      })
+      .sort((a, b) => b.emails[b.emails.length - 1].zeitpunkt - a.emails[a.emails.length - 1].zeitpunkt);
+  });
+
+  /** E-Mail-Adresse der Gegenstelle einer E-Mail (bei empfangen der Absender). */
+  private gegenstelle(email: Email): string {
+    return email.richtung === 'empfangen' ? email.vonAdresse : email.anAdresse;
+  }
+
   constructor() {
     this.laden();
   }
@@ -80,6 +138,8 @@ export class MockBackend {
         this._konten.set(z.konten ?? []);
         this._chats.set(z.chats ?? []);
         this._nachrichten.set(z.nachrichten ?? []);
+        this._emailKonten.set(z.emailKonten ?? []);
+        this._emails.set(z.emails ?? []);
         this._angemeldet.set(z.angemeldet ?? null);
         return;
       } catch {
@@ -95,6 +155,8 @@ export class MockBackend {
       konten: this._konten(),
       chats: this._chats(),
       nachrichten: this._nachrichten(),
+      emailKonten: this._emailKonten(),
+      emails: this._emails(),
       angemeldet: this._angemeldet(),
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(z));
@@ -117,6 +179,76 @@ export class MockBackend {
         passwort: 'passwort123',
       },
     ]);
+
+    // Zwei verbundene E-Mail-Konten für anna (Gmail und Outlook),
+    // damit die Zusammenführung über mehrere Konten sichtbar wird.
+    const gmail: EmailKonto = {
+      id: this.id(),
+      besitzer: 'anna',
+      adresse: 'anna@gmail.com',
+      provider: 'Gmail',
+    };
+    const outlook: EmailKonto = {
+      id: this.id(),
+      besitzer: 'anna',
+      adresse: 'anna@outlook.com',
+      provider: 'Outlook',
+    };
+    this._emailKonten.set([gmail, outlook]);
+
+    const t0 = Date.parse('2026-12-01T09:00:00Z');
+    const tag = 86_400_000;
+    const kontakt = 'kontakt@firma.at';
+    this._emails.set([
+      // E-Mail-Chat mit kontakt@firma.at – über BEIDE Konten zusammengeführt.
+      {
+        id: this.id(),
+        kontoId: gmail.id,
+        vonAdresse: kontakt,
+        anAdresse: gmail.adresse,
+        betreff: 'Angebot für das Projekt',
+        text: 'Guten Tag, anbei unser Angebot. Bitte um Rückmeldung.',
+        richtung: 'empfangen',
+        zeitpunkt: t0,
+        gelesen: true,
+      },
+      {
+        id: this.id(),
+        kontoId: gmail.id,
+        vonAdresse: gmail.adresse,
+        anAdresse: kontakt,
+        betreff: 'Re: Angebot für das Projekt',
+        text: 'Vielen Dank, das Angebot sieht gut aus.',
+        zitat: 'Guten Tag, anbei unser Angebot. Bitte um Rückmeldung.',
+        richtung: 'gesendet',
+        zeitpunkt: t0 + tag,
+        gelesen: true,
+      },
+      {
+        id: this.id(),
+        kontoId: outlook.id,
+        vonAdresse: kontakt,
+        anAdresse: outlook.adresse,
+        betreff: 'Rückfrage zum Termin',
+        text: 'Passt Ihnen Donnerstag um 10 Uhr?',
+        richtung: 'empfangen',
+        zeitpunkt: t0 + 2 * tag,
+        gelesen: false,
+      },
+      // Zweiter E-Mail-Chat mit einer anderen Adresse.
+      {
+        id: this.id(),
+        kontoId: gmail.id,
+        vonAdresse: 'news@verein.at',
+        anAdresse: gmail.adresse,
+        betreff: 'Newsletter Dezember',
+        text: 'Die wichtigsten Termine im Dezember.',
+        richtung: 'empfangen',
+        zeitpunkt: t0 + 3 * tag,
+        gelesen: false,
+      },
+    ]);
+
     this.speichern();
   }
 
@@ -307,12 +439,156 @@ export class MockBackend {
     return { ok: true, chat };
   }
 
+  // ---- E-Mail-Konto verbinden (mail, F-09) ------------------------------
+
+  /** Verbindet ein E-Mail-Konto (im Prototyp ohne echten E-Mail-Provider). */
+  emailKontoVerbinden(
+    adresse: string,
+    provider: EmailProvider,
+  ): { ok: true } | { ok: false; fehler: string } {
+    const ich = this._angemeldet();
+    if (!ich) return { ok: false, fehler: 'Nicht angemeldet.' };
+    const normalisiert = adresse.trim().toLowerCase();
+    if (!normalisiert.includes('@')) {
+      return { ok: false, fehler: 'Bitte eine gültige E-Mail-Adresse angeben.' };
+    }
+    if (this.meineEmailKonten().some((k) => k.adresse.toLowerCase() === normalisiert)) {
+      return { ok: false, fehler: 'Dieses E-Mail-Konto ist bereits verbunden.' };
+    }
+    const konto: EmailKonto = { id: this.id(), besitzer: ich, adresse: normalisiert, provider };
+    this._emailKonten.update((liste) => [...liste, konto]);
+    this.speichern();
+    return { ok: true };
+  }
+
+  // ---- E-Mail-Chat (mail, F-13) -----------------------------------------
+
+  /** E-Mails eines E-Mail-Chats (einer Adresse) in zeitlicher Reihenfolge. */
+  emailsVon(adresse: string): Email[] {
+    return this.meineEmailChats().find((c) => c.adresse === adresse)?.emails.slice() ?? [];
+  }
+
+  /** Markiert alle empfangenen E-Mails einer Adresse als gelesen. */
+  emailChatGelesen(adresse: string): void {
+    let geaendert = false;
+    this._emails.update((liste) =>
+      liste.map((e) => {
+        if (this.gegenstelle(e) === adresse && e.richtung === 'empfangen' && !e.gelesen) {
+          geaendert = true;
+          return { ...e, gelesen: true };
+        }
+        return e;
+      }),
+    );
+    if (geaendert) this.speichern();
+  }
+
+  /** Zuletzt empfangene E-Mail eines E-Mail-Chats oder undefined. */
+  letzteEmpfangene(adresse: string): Email | undefined {
+    return this.emailsVon(adresse)
+      .filter((e) => e.richtung === 'empfangen')
+      .at(-1);
+  }
+
+  /**
+   * Antwortet im E-Mail-Chat auf eine empfangene E-Mail. Die Antwort wird mit
+   * dem Betreff „Re: “ über das verbundene E-Mail-Konto versendet, über das die
+   * beantwortete E-Mail empfangen wurde.
+   */
+  emailAntworten(email: Email, text: string): { ok: true } | { ok: false; fehler: string } {
+    const konto = this._emailKonten().find((k) => k.id === email.kontoId);
+    if (!konto) return { ok: false, fehler: 'Das verbundene E-Mail-Konto wurde nicht gefunden.' };
+    const antwort: Email = {
+      id: this.id(),
+      kontoId: konto.id,
+      vonAdresse: konto.adresse,
+      anAdresse: email.vonAdresse,
+      betreff: `Re: ${email.betreff}`,
+      text: text.trim(),
+      zitat: email.text,
+      richtung: 'gesendet',
+      zeitpunkt: Date.now(),
+      gelesen: true,
+    };
+    this._emails.update((liste) => [...liste, antwort]);
+    this.speichern();
+    return { ok: true };
+  }
+
+  /**
+   * Simuliert den Eingang einer neuen E-Mail (ohne echten E-Mail-Provider).
+   * Die E-Mail erscheint im E-Mail-Chat der Absenderadresse als ungelesen.
+   */
+  emailEmpfangen(
+    vonAdresse: string,
+    betreff: string,
+    text: string,
+    kontoId?: string,
+  ): { ok: true } | { ok: false; fehler: string } {
+    const konto = kontoId
+      ? this.meineEmailKonten().find((k) => k.id === kontoId)
+      : this.meineEmailKonten()[0];
+    if (!konto) return { ok: false, fehler: 'Kein verbundenes E-Mail-Konto vorhanden.' };
+    const email: Email = {
+      id: this.id(),
+      kontoId: konto.id,
+      vonAdresse: vonAdresse.trim().toLowerCase(),
+      anAdresse: konto.adresse,
+      betreff: betreff.trim(),
+      text: text.trim(),
+      richtung: 'empfangen',
+      zeitpunkt: Date.now(),
+      gelesen: false,
+    };
+    this._emails.update((liste) => [...liste, email]);
+    this.speichern();
+    return { ok: true };
+  }
+
+  // ---- Weiterleitung als E-Mail (mail, F-12) ----------------------------
+
+  /**
+   * Leitet den Text einer Chat-Nachricht als E-Mail über ein verbundenes
+   * E-Mail-Konto weiter. Ohne verbundenes E-Mail-Konto wird keine E-Mail
+   * erstellt und ein Hinweis zurückgegeben.
+   */
+  weiterleitenAlsEmail(chatText: string, anAdresse: string): WeiterleitenErgebnis {
+    const konto = this.meineEmailKonten()[0];
+    if (!konto) {
+      return {
+        ok: false,
+        keinKonto: true,
+        fehler: 'Kein E-Mail-Konto verbunden. Bitte zuerst ein E-Mail-Konto verbinden.',
+      };
+    }
+    const ziel = anAdresse.trim().toLowerCase();
+    if (!ziel.includes('@')) {
+      return { ok: false, keinKonto: false, fehler: 'Bitte eine gültige E-Mail-Adresse angeben.' };
+    }
+    const email: Email = {
+      id: this.id(),
+      kontoId: konto.id,
+      vonAdresse: konto.adresse,
+      anAdresse: ziel,
+      betreff: 'Weitergeleitete Chat-Nachricht',
+      text: chatText,
+      richtung: 'gesendet',
+      zeitpunkt: Date.now(),
+      gelesen: true,
+    };
+    this._emails.update((liste) => [...liste, email]);
+    this.speichern();
+    return { ok: true };
+  }
+
   /** Setzt alle Daten zurück (nur für Entwicklung/Demo). */
   zuruecksetzen(): void {
     this.fehlversuche.clear();
     this.codes.clear();
     this._nachrichten.set([]);
     this._chats.set([]);
+    this._emailKonten.set([]);
+    this._emails.set([]);
     this._angemeldet.set(null);
     this.demoDatenAnlegen();
   }

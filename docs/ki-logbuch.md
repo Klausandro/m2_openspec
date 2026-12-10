@@ -206,3 +206,37 @@ Der Inhalt wurde auf Veränderungen zum Original gewollten Scenario geprüft, st
 
 **Erkenntnis**
 Bessere Formulierung als ich es selbst hätte schreiben können, um das bestmögliche Ergebnis zu erzielen
+
+## Eintrag 7 – 10.12.2026, Erich
+
+**Werkzeug & Modell:**
+- Claude (Claude-App, Modell Claude Opus 5.5): Stichworte für F-13 schärfen, Glossar und Featureliste ergänzen
+- Claude Code mit Modellauswahl „Auto“ (<Modell laut /status>), OpenSpec 2.3.0: Change add-email-chat erstellen <und umsetzen>
+
+**Ziel:** Iteration 2 (Teil B): neues Begeisterungsmerkmal F-13 „E-Mail-Verläufe als Chat nutzen“ vollständig spezifizieren und im Prototyp umsetzen
+
+**Prompts (Auszug):**
+Claude-App:
+- „Dann machen wir jetzt F-13, was sagst du dazu als Stichwort: Für den E-Mail-Verkehr mit einer Person soll ein eigener E-Mail-Chat in der Chatliste angezeigt werden. Der E-Mail-Chat soll unabhängig vom normalen Chat mit derselben Person sein … Benutzer:innen sollen direkt innerhalb des E-Mail-Chats auf empfangene E-Mails antworten können. Antworten sollen als normale E-Mails über das verbundene E-Mail-Konto versendet werden.“
+- „Gib mir den neuen Glossar als md“
+
+Claude Code:
+- /openspec-propose add-email-chat: „Iteration 2: Neues Begeisterungsmerkmal F-13 ‚E-Mail-Verläufe als Chat nutzen‘ vollständig spezifizieren. Nimm ausschließlich die folgenden Punkte auf und erfinde keine weiteren Requirements. E-Mail-Chat: … Antworten: … Vorgaben: Requirement ‚E-Mail lesen‘ (F-11) per MODIFIED ändern …; design.md: Gruppierung nach E-Mail-Adresse, Ausblenden zitierter E-Mails, Mock-Daten im localStorage; tasks.md: E-Mail-Konto verbinden (simuliert), E-Mail-Chat inklusive Antworten sowie Weiterleitung als E-Mail (F-12) umsetzen“
+- /openspec-apply-change add-email-chat
+- /openspec-archive-change add-email-chat
+
+**Ergebnis:**
+- docs/uebung1-featureliste.md: F-13 als Begeisterungsmerkmal ergänzt (Quelle: Eigene Idee, Übung 2)
+- openspec/config.yaml: Produktbeschreibung und Featurebereich um F-13 erweitert
+- openspec/glossary.md: E-Mail-Chat, Nachrichtenblase und Dateianhang ergänzt; Chat-Liste und Externe:r E-Mail-Empfänger:in angepasst; alphabetisch sortiert
+- openspec/changes/add-email-chat/: proposal.md, design.md, tasks.md, Delta-Spec für mail (3 ADDED, 1 MODIFIED)
+
+**Bewertung:**
+- Idee und Kernverhalten von F-13 stammen von mir (eigener E-Mail-Chat pro Person, getrennt vom Chat, Antworten direkt im E-Mail-Chat)
+- Von der Claude-App vorgeschlagen und übernommen: „als eigene Chat-Nachricht“ durch „als eigene Nachrichtenblase“ ersetzt, da laut Glossar eine Chat-Nachricht keine E-Mail ist; Gruppierung pro E-Mail-Adresse statt „pro Person“, da externe E-Mail-Empfänger:innen kein M2-Konto haben; E-Mails derselben Adresse aus mehreren verbundenen E-Mail-Konten zusammenführenE-Mail-Liste per MODIFIED durch den E-Mail-Chat ersetzen
+- Claude Code hat sich diesmal an die Vorgaben gehalten: Proposal und Delta-Spec enthalten nur die vorgegebenen Punkte, die Begründung für MODIFIED steht im Proposal
+
+**Prüfung:** Proposal und Delta-Spec mit dem Prompt abgeglichen (keine erfundenen Requirements gefunden); 
+openspec validate add-email-chat --strict hat alles gepasst
+
+**Erkenntnis:** Hat alles umgesetzt wie es sollte jedoch lässt der Prototyp noch etwas zu wünschen übrig. 

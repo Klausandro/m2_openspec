@@ -33,8 +33,6 @@ Mit F-13 ist der E-Mail-Chat der zentrale Ort für den E-Mail-Verkehr mit einer 
 
 ## Review
 
-<!-- Dieser Abschnitt wird von einem anderen Gruppenmitglied ausgefüllt, nicht von der KI. -->
-
 - **Reviewer:in: Rauer Marcel**
 - **Datum: 10.12.2026**
 - **Änderungen:**
