@@ -88,7 +88,7 @@
 
 ---
 
-## Eintrag 3 – 10.12.2026, Marcel Rauer
+## Eintrag 4 – 10.12.2026, Marcel Rauer
 
 **Werkzeug & Modell** ChatGPT GPT-6
 
@@ -139,7 +139,7 @@ Der Inhalt wurde auf Veränderungen zum Original geprüft
 **Erkenntnis**
 Einfaches umschreiben von groben Anforderungen funktioniert sehr gut und erspart Zeit
 
-## Eintrag 4 – 10.12.2026, Erich
+## Eintrag 5 – 10.12.2026, Erich
 
 **Werkzeug & Modell:**
 - Claude Code mit Modellauswahl „Auto“ (Opus 4.8), OpenSpec 2.3.0: Change erstellen und umsetzen
@@ -175,3 +175,34 @@ Claude Code:
 **Prüfung:** openspec validate refine-core-features 
 
 **Erkenntnis:** Funktioniert viell zu guuutt
+
+
+## Eintrag 6 – 10.12.2026, Marcel Rauer
+
+**Werkzeug & Modell** ChatGPT GPT-6
+
+**Ziel**
+Ich habe die beiden Scenarios selbst verfasst, jedoch sind diese grammatikalisch nicht so gut geschrieben, Ziel daher war das Umformulieren der Scenarien durch ChatGPT.
+
+**Prompts**
+#### Scenario: E-Mails mehrerer verbundener E-Mail-Konten zusammenführen
+- **WHEN** E-Mails mit derselben E-Mail-Adresse über mehrere verbundene E-Mail-Konten ausgetauscht wurden
+- **THEN** führt M2 diese E-Mails in einem einzigen E-Mail-Chat für diese E-Mail-Adresse zusammen wir haben dieses Scenario, kannst du mir dieses selbst erstelle Scenario wieder schön formattieren dass es dazupasst: wenn der benutzer in so einem zusammengeführten chat auf eine spezielle nachricht antwortet, wird diese nachricht als email als antwort auf die gewählte eingehende nachricht gesendet. wenn der benutzer einfach in den chat schreibt ohne vorher eine Antwort-Nachricht auszuwählen, wird auf die zuletzt eingegangene Nachricht geantwortet
+
+**Ergebnis**
+die md-formattierten Szenarien für die Delta Specs
+#### Scenario: Antworten auf E-Mails in einem zusammengeführten E-Mail-Chat
+- **WHEN** der Benutzer eine bestimmte eingegangene E-Mail auswählt und darauf antwortet
+- **THEN** versendet M2 die Antwort als E-Mail und ordnet sie der ausgewählten E-Mail als Antwort zu
+
+- **WHEN** der Benutzer eine Nachricht im zusammengeführten E-Mail-Chat verfasst, ohne zuvor eine bestimmte E-Mail als Antwort auszuwählen
+- **THEN** versendet M2 die Nachricht als Antwort auf die zuletzt eingegangene E-Mail
+
+**Bewertung**
+Die Scenarien wurden wie gewollt generiert, genau was ich wollte mit dem Prompt
+
+**Prüfung**
+Der Inhalt wurde auf Veränderungen zum Original gewollten Scenario geprüft, stimmt überein
+
+**Erkenntnis**
+Bessere Formulierung als ich es selbst hätte schreiben können, um das bestmögliche Ergebnis zu erzielen

@@ -35,6 +35,8 @@ Mit F-13 ist der E-Mail-Chat der zentrale Ort für den E-Mail-Verkehr mit einer 
 
 <!-- Dieser Abschnitt wird von einem anderen Gruppenmitglied ausgefüllt, nicht von der KI. -->
 
-- **Reviewer:in:**
-- **Datum:**
+- **Reviewer:in: Rauer Marcel**
+- **Datum: 10.12.2026**
 - **Änderungen:**
+- Neuen Requirements und Scenarien wurde geprüft.
+- 2 Neue Scenarien in den Delta Specs für mail, in einer wurde beschrieben wie das Verhalten definiert sein soll, wenn man auf eine Nachricht direkt antwortet in einem zusammengefügten E-Mail Chat, und im anderen Scenario wurde beschrieben wenn ich keine E-Mail Nachricht auswähle für eine Antwort.

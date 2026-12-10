@@ -49,6 +49,13 @@ Quelle: F-13 · Eigene Idee (Übung 2)
 - **WHEN** Benutzer:in im E-Mail-Chat auf eine empfangene E-Mail antwortet
 - **THEN** versendet M2 die Antwort mit dem Betreff „Re: “ gefolgt vom ursprünglichen Betreff über das verbundene E-Mail-Konto, über das die beantwortete E-Mail empfangen wurde
 
+#### Scenario: Antworten auf E-Mails in einem zusammengeführten E-Mail-Chat
+- **WHEN** der Benutzer eine bestimmte eingegangene E-Mail auswählt und darauf antwortet
+- **THEN** versendet M2 die Antwort als E-Mail und ordnet sie der ausgewählten E-Mail als Antwort zu
+
+- **WHEN** der Benutzer eine Nachricht im zusammengeführten E-Mail-Chat verfasst, ohne zuvor eine bestimmte E-Mail als Antwort auszuwählen
+- **THEN** versendet M2 die Nachricht als Antwort auf die zuletzt eingegangene E-Mail
+
 ## MODIFIED Requirements
 
 ### Requirement: E-Mail lesen
