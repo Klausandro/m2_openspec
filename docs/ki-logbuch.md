@@ -134,3 +134,41 @@ die md-formattierten Szenarien für die Delta Specs
 **Prüfung**
 
 **Erkenntnis**
+
+
+## Eintrag 4 – 10.12.2026, Erich
+
+**Werkzeug & Modell:**
+- Claude Code mit Modellauswahl „Auto“ (Opus 4.8), OpenSpec 2.3.0: Change erstellen und umsetzen
+- Claude (Claude-App, Modell Claude Opus 5.5): Vorgehen für Teil B planen, Prompt für den Change formulieren, Delta-Specs prüfen
+
+**Ziel:** Iteration 1 (Teil B): Basismerkmale um Fehlerfälle, Randfälle und Alternativszenarien erweitern; Change refine-core-features erstellen, reviewen lassen und im Prototyp umsetzen
+
+**Prompts (Auszug):**
+Claude-App:
+- „Was soll ich jetzt bei Teil B machen?“
+- „Wie genau müssen die Stichworte sein, reicht da ‚Basismerkmale aus Übung 1 detaillieren: Fehlerfälle, Randfälle, Alternativszenarien‘?“
+- „Wozu die Angaben, kann ich die nicht rauslassen?“ (zu den Vorgaben im Prompt)
+- „Ist Angular als Technik mit Tailwind valide?“
+- „Das sind die Delta-Specs, die er erstellt hat, check die mal, und wenn’s passt, push ich’s für ein Review“
+
+Claude Code:
+- /openspec-propose refine-core-features: „Iteration 1: Basismerkmale aus Übung 1 um Fehlerfälle, Randfälle und Alternativszenarien erweitern. Nimm ausschließlich die folgenden Fälle auf und erfinde keine weiteren Requirements. account: Registrierung mit bereits vergebenem Benutzernamen; falsche Anmeldedaten, nach dem 3. Fehlversuch ‚Passwort zurücksetzen‘ anbieten; Passwort zurücksetzen per SMS-Code … messaging: Senden ohne Internetverbindung; Datei über 100 MB; Mikrofonzugriff verweigert … mail: Zugriff beim E-Mail-Provider abgelehnt; Weiterleitung ohne verbundenes E-Mail-Konto; E-Mail mit Dateianhang. Vorgaben: design.md: Prototyp als Web-App mit Angular und Tailwind CSS, Backend simuliert über einen Angular-Service mit Mock-Daten im localStorage; tasks.md: nur Registrierung, Anmeldung und Chat-Nachricht senden inklusive der Fehlerfälle umsetzen“
+- /opsx:apply refine-core-features → „Unknown command“; danach /openspec-apply-change refine-core-features
+
+**Ergebnis:**
+- Claude-App: Plan für Teil B (3 Iterationen mit Schwerpunkten, Zeitplan bis 15.12.), Prompt-Entwurf für Iteration 1 aus den in Teil A gesammelten Fehlerfällen, Prüfung der Delta-Specs mit 6 Korrekturpunkten
+- openspec/changes/refine-core-features/: proposal.md, design.md, tasks.md, Delta-Specs für account, messaging und mail (8 MODIFIED, 1 ADDED)
+- Prototyp (prototype/): <was umgesetzt wurde>; Commit <Hash>
+
+**Bewertung:**
+- Prompt: Fälle stammen aus meinen eigenen Entwürfen und den in Teil A notierten Fehlerfällen; Werte (3 Fehlversuche, 100 MB) selbst festgelegt; zwei Vorgaben gestrichen.
+- Technik: Angular mit Tailwind selbst gewählt statt des KI-Vorschlags Vite + React
+- Delta-Specs übernommen: alle 9 vorgegebenen Fälle korrekt, MODIFIED mit vollständigem Inhalt
+- Fehler der Claude-App: Sie hatte veraltete Befehlsnamen (/opsx:*) aus OpenSpec 1.x angegeben; erst nach der Fehlermeldung „Unknown command“ auf die Befehle von OpenSpec 2.x (/openspec-*) korrigiert
+- Glossar: Begriff „Dateianhang“ ergänzt, um ihn von Medien abzugrenzen
+- Review durch <Name>: <was beim Review geändert wurde>
+
+**Prüfung:** openspec validate refine-core-features 
+
+**Erkenntnis:** Funktioniert viell zu guuutt
