@@ -3,7 +3,7 @@ schema: spec-driven
 context: |
   Produkt: M2 – Message & Mail. Europäischer Instant Messenger, der Chat-Funktionen
   mit E-Mail-Funktionen kombiniert (bestehende E-Mail-Konten verbinden, E-Mails senden,
-  empfangen und lesen, Chat-Nachrichten als E-Mail weiterleiten).
+  empfangen und lesen, Chat-Nachrichten als E-Mail weiterleiten, E-Mail-Verläufe als Chat nutzen).
 
   Zielgruppe: Breite Masse aller Altersgruppen, insbesondere Personen, die Messenger
   und E-Mail regelmäßig parallel nutzen.
@@ -22,7 +22,7 @@ context: |
   Zielplattform: iOS und Android sowie Web-App. Der Prototyp wird als Web-App
   mit simuliertem Backend (Mock-Daten, lokaler Speicher) umgesetzt.
 
-  Features aus Übung 1: F-01 bis F-12 (siehe docs/uebung1-featureliste.md).
+  Features: F-01 bis F-12 aus Übung 1, F-13 neu in Übung 2 (siehe docs/uebung1-featureliste.md).
   Glossar: openspec/glossary.md. Ausschließlich diese Begriffe verwenden.
 
 rules:
