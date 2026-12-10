@@ -211,7 +211,7 @@ Bessere Formulierung als ich es selbst hätte schreiben können, um das bestmög
 
 **Werkzeug & Modell:**
 - Claude (Claude-App, Modell Claude Opus 5.5): Stichworte für F-13 schärfen, Glossar und Featureliste ergänzen
-- Claude Code mit Modellauswahl „Auto“ (<Modell laut /status>), OpenSpec 2.3.0: Change add-email-chat erstellen <und umsetzen>
+- Claude Code mit Modellauswahl „Auto“ (Opus 4.8), OpenSpec 2.3.0: Change add-email-chat erstellen 
 
 **Ziel:** Iteration 2 (Teil B): neues Begeisterungsmerkmal F-13 „E-Mail-Verläufe als Chat nutzen“ vollständig spezifizieren und im Prototyp umsetzen
 
