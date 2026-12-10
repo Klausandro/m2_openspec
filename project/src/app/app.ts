@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { MockBackend } from './mock-backend';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('project');
+  protected readonly backend = inject(MockBackend);
+  private readonly router = inject(Router);
+
+  protected abmelden(): void {
+    this.backend.logout();
+    void this.router.navigate(['/login']);
+  }
 }

@@ -18,6 +18,22 @@ Quelle: F-02 · Marktrecherche (WhatsApp)
 - **WHEN** eine andere Benutzerin oder ein anderer Benutzer in einem bestehenden Chat eine Chat-Nachricht sendet
 - **THEN** zeigt M2 die Chat-Nachricht in diesem Chat an
 
+#### Scenario: Senden ohne Internetverbindung
+- **WHEN** Benutzer:in ohne bestehende Internetverbindung in einem Chat eine Chat-Nachricht sendet
+- **THEN** zeigt M2 die Chat-Nachricht im Chat als "nicht gesendet" an
+
+#### Scenario: Automatisches Senden nach Wiederherstellung der Verbindung
+- **WHEN** die Internetverbindung wieder besteht und eine als "nicht gesendet" markierte Chat-Nachricht vorliegt
+- **THEN** sendet M2 die Chat-Nachricht automatisch und entfernt die Markierung "nicht gesendet"
+
+#### Scenario: Erfolgreich versendete Nachricht anzeigen
+- **WHEN** eine Chat-Nachricht erfolgreich an den Chat übermittelt wurde
+- **THEN** zeigt M2 bei der Chat-Nachricht den Status „Gesendet“ mit einem grünen Haken neben der Nachricht an
+
+#### Scenario: Nicht versendete Nachricht anzeigen
+- **WHEN** eine Chat-Nachricht aufgrund einer fehlenden Internetverbindung nicht versendet werden kann
+- **THEN** zeigt M2 bei der Chat-Nachricht den Status „Nicht gesendet“ mit einem roten Rufzeichen an
+
 ### Requirement: Gruppenchat erstellen
 M2 SHALL Benutzer:innen ermöglichen, einen Gruppenchat mit mindestens zwei anderen Benutzer:innen zu erstellen.
 
@@ -40,6 +56,10 @@ Quelle: F-04 · Marktrecherche (Telegram)
 - **WHEN** Benutzer:in in einem Chat ein Dokument auswählt und „Senden“ wählt
 - **THEN** zeigt M2 das Dokument im Chat an und ermöglicht allen Benutzer:innen des Chats, es herunterzuladen
 
+#### Scenario: Maximale Dateigröße überschritten
+- **WHEN** Benutzer:in in einem Chat Medien auswählt, deren Dateigröße 100 MB überschreitet
+- **THEN** sendet M2 die Medien nicht und zeigt den Hinweis an, dass die maximale Dateigröße von 100 MB überschritten ist
+
 ### Requirement: Sprachnachricht senden
 M2 SHALL Benutzer:innen ermöglichen, eine Sprachnachricht aufzunehmen und in einem Chat zu senden.
 
@@ -49,6 +69,10 @@ Quelle: F-05 · Marktrecherche (WhatsApp)
 - **WHEN** Benutzer:in in einem Chat eine Sprachnachricht aufnimmt und „Senden“ wählt
 - **THEN** zeigt M2 die Sprachnachricht im Chat an und ermöglicht den anderen Benutzer:innen des Chats, sie abzuspielen
 
+#### Scenario: Mikrofonzugriff verweigert
+- **WHEN** Benutzer:in eine Sprachnachricht aufnehmen möchte und der Browser den Zugriff auf das Mikrofon verweigert
+- **THEN** startet M2 keine Aufnahme und zeigt den Hinweis an, dass der Zugriff auf das Mikrofon erforderlich ist
+
 ### Requirement: Chat-Nachricht diktieren
 M2 SHALL Benutzer:innen ermöglichen, den Text einer Chat-Nachricht per Speech-to-Text zu diktieren.
 
@@ -57,3 +81,7 @@ Quelle: F-07 · Interview 1
 #### Scenario: Diktieren statt Tippen
 - **WHEN** Benutzer:in im Eingabefeld eines Chats „Diktieren“ wählt und spricht
 - **THEN** zeigt M2 den erkannten Text im Eingabefeld an, bevor die Chat-Nachricht gesendet wird
+
+#### Scenario: Mikrofonzugriff verweigert
+- **WHEN** Benutzer:in „Diktieren“ wählt und der Browser den Zugriff auf das Mikrofon verweigert
+- **THEN** startet M2 kein Speech-to-Text und zeigt den Hinweis an, dass der Zugriff auf das Mikrofon erforderlich ist
