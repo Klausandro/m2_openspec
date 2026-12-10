@@ -239,4 +239,33 @@ Claude Code:
 **Prüfung:** Proposal und Delta-Spec mit dem Prompt abgeglichen (keine erfundenen Requirements gefunden); 
 openspec validate add-email-chat --strict hat alles gepasst
 
-**Erkenntnis:** Hat alles umgesetzt wie es sollte jedoch lässt der Prototyp noch etwas zu wünschen übrig. 
+**Erkenntnis:** Hat alles umgesetzt wie es sollte jedoch lässt der Prototyp noch etwas zu wünschen übrig.
+
+
+## Eintrag 8 – 10.12.2026, Marcel Rauer
+
+**Werkzeug & Modell** ChatGPT GPT-6
+
+**Ziel**
+Die selbst erstellten requirements inhaltlich aufzubesserun für den Eintrag als Requirement und Scenario
+
+**Prompts**
+kannst du mir dieses requirement und scenario wieder schön formattieren: requirement für Verzögerung des Audioanrufs, wenn benutzer über eine stabile internetverbindung einen audiocall machen darf die verzögerung maximal 500ms betragen, gibt es einen besseren messbareren begriff für stabile internetverbindung
+
+**Ergebnis**
+die md-formattierten Szenarien für die Delta Specs
+### Requirement: Verzögerungsarme Audioübertragung
+M2 MUSS bei Audioanrufen eine maximale Audioübertragungsverzögerung von 500 ms gewährleisten, sofern die Netzwerkverbindung einen Paketverlust von höchstens 1 % und eine Netzwerklatenz von höchstens 100 ms aufweist.
+
+#### Scenario: Maximale Verzögerung bei Audioanrufen
+- **WHEN** zwei Benutzer:innen einen Audioanruf führen und die Netzwerkverbindung einen Paketverlust von höchstens 1 % sowie eine Netzwerklatenz von höchstens 100 ms aufweist
+- **THEN** darf die Audioübertragungsverzögerung maximal 500 ms betragen
+
+**Bewertung**
+Gute genaue Angabe statt "stabile Internetverbindung", Scenario und Requirement passen zusammen und ergeben sinn
+
+**Prüfung**
+Der Inhalt wurde auf Veränderungen zum eigegebenen prompt konrolliert, einzige inhaltliche Änderung war die bessere wahl der Beschreibung der "stabilen Internetverbindung"
+
+**Erkenntnis**
+Das formattieren in .md als auch die grammatikalischen Ausbesserungen sind Sinnvoll für die bestmöglichen Spezifikationen

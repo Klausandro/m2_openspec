@@ -36,6 +36,10 @@ Keine. Die neuen Anforderungen erweitern bestehende Capabilities.
 
 ## Review
 
-- **Reviewer:in:**
-- **Datum:**
+- **Reviewer:in: Rauer Marcel**
+- **Datum: 10.12.2026**
 - **Änderungen:**
+- Die Requirements wurden gelesen und geprüft.
+- Bei dem Requirement für die Ladezeit der Chat-Liste wurde die maximale Ladezeit von 1 auf 2 Sekunden erhöht.
+- Ein weiteres Requirement und Scenario, welches sich auf die Verzögerung bei einem Audio-Call bezieht, wurde hinzugefügt.
+- Die restlichen Requirements sind einleuchtend und die Scenarien sind passend.
