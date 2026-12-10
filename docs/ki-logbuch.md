@@ -90,9 +90,10 @@
 
 ## Eintrag 3 – 10.12.2026, Marcel Rauer
 
-**Werkzeug & Modell** ChatGPT
+**Werkzeug & Modell** ChatGPT GPT-6
 
-**Ziel** Szenarien formattieren
+**Ziel** 
+Die groben Szenarien wurden bereits erarbeitet, nun sollen diese in schön formattierte Szenarien umgeschrieben werden
 
 **Prompts**
 Bei Chat-Nachricht senden wäre eine weitere Spezifikation für die Anzeige, dass eine Nachricht versendet oder nicht versendet wurde, empfehlenswert.
@@ -130,11 +131,13 @@ die md-formattierten Szenarien für die Delta Specs
 - **THEN** zeigt M2 bei der Chat-Nachricht den Status „Nicht gesendet“ mit einem roten Rufzeichen an
 
 **Bewertung**
+Die Szenarien wurden inhaltlich nicht viel verändert, der Text ist nun im Markdown-Format und für mich verwendbar
 
 **Prüfung**
+Der Inhalt wurde auf Veränderungen zum Original geprüft
 
 **Erkenntnis**
-
+Einfaches umschreiben von groben Anforderungen funktioniert sehr gut und erspart Zeit
 
 ## Eintrag 4 – 10.12.2026, Erich
 
