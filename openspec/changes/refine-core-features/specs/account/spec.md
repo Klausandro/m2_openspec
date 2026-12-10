@@ -1,0 +1,52 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: M2-Konto registrieren
+M2 SHALL einer Person ermöglichen, mit Anzeigename, Benutzername, Telefonnummer, Passwort und optional einem Profilbild ein M2-Konto zu registrieren.
+
+Quelle: F-01 (abgeleitet) · Marktrecherche (WhatsApp, Telegram)
+
+#### Scenario: Registrierung ohne Profilbild
+- **WHEN** eine Person auf der Registrierungsseite Anzeigename, Benutzername, Telefonnummer und Passwort eingibt und die Registrierung bestätigt
+- **THEN** legt M2 ein M2-Konto mit zugehörigem Profil ohne Profilbild an und zeigt die Chats der Benutzerin oder des Benutzers an
+
+#### Scenario: Registrierung mit Profilbild
+- **WHEN** eine Person auf der Registrierungsseite zusätzlich ein Profilbild auswählt und die Registrierung bestätigt
+- **THEN** legt M2 ein M2-Konto an und zeigt das ausgewählte Profilbild im Profil an
+
+#### Scenario: Benutzername bereits vergeben
+- **WHEN** eine Person bei der Registrierung einen Benutzernamen eingibt, der bereits für ein bestehendes M2-Konto vergeben ist, und die Registrierung bestätigt
+- **THEN** legt M2 kein M2-Konto an und zeigt den Hinweis an, dass der Benutzername bereits vergeben ist
+
+### Requirement: Anmelden
+M2 SHALL Benutzer:innen ermöglichen, sich mit Benutzername und Passwort bei M2 anzumelden.
+
+Quelle: F-01 (abgeleitet) · Marktrecherche (Telegram)
+
+#### Scenario: Anmeldung erfolgreich
+- **WHEN** Benutzer:in auf der Anmeldeseite den registrierten Benutzernamen und das zugehörige Passwort eingibt
+- **THEN** zeigt M2 die Chats der Benutzerin oder des Benutzers an
+
+#### Scenario: Falsche Anmeldedaten
+- **WHEN** Benutzer:in auf der Anmeldeseite einen Benutzernamen und ein Passwort eingibt, die nicht zu einem M2-Konto passen
+- **THEN** meldet M2 die Benutzer:in nicht an und zeigt den Hinweis an, dass Benutzername oder Passwort falsch sind
+
+#### Scenario: Passwort zurücksetzen nach dem dritten Fehlversuch anbieten
+- **WHEN** Benutzer:in sich zum dritten Mal in Folge mit falschen Anmeldedaten anzumelden versucht
+- **THEN** zeigt M2 zusätzlich zum Hinweis die Aktion "Passwort zurücksetzen" an
+
+## ADDED Requirements
+
+### Requirement: Passwort zurücksetzen
+M2 SHALL Benutzer:innen ermöglichen, ihr Passwort über einen SMS-Code an die im Profil hinterlegte Telefonnummer zurückzusetzen.
+
+Quelle: F-01 (abgeleitet) · Marktrecherche (WhatsApp, Telegram)
+
+#### Scenario: Passwort mit SMS-Code zurücksetzen
+- **WHEN** Benutzer:in "Passwort zurücksetzen" wählt, ihren Benutzernamen angibt, den per SMS an die im Profil hinterlegte Telefonnummer gesendeten Code eingibt und ein neues Passwort setzt
+- **THEN** speichert M2 das neue Passwort und ermöglicht die Anmeldung mit dem neuen Passwort
+
+#### Scenario: Falscher SMS-Code
+- **WHEN** Benutzer:in beim Zurücksetzen einen SMS-Code eingibt, der nicht mit dem gesendeten Code übereinstimmt
+- **THEN** ändert M2 das Passwort nicht und zeigt den Hinweis an, dass der Code falsch ist

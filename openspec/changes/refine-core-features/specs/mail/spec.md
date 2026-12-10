@@ -1,0 +1,42 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: E-Mail-Konto verbinden
+M2 SHALL Benutzer:innen ermöglichen, ein bestehendes E-Mail-Konto bei Gmail oder Outlook mit M2 zu verbinden.
+
+Quelle: F-09 · Eigene Idee (Übung 1)
+
+#### Scenario: Verbindung erfolgreich
+- **WHEN** Benutzer:in in den Einstellungen „E-Mail-Konto verbinden“ wählt und dem Zugriff beim E-Mail-Provider zustimmt
+- **THEN** zeigt M2 das verbundene E-Mail-Konto in den Einstellungen an
+
+#### Scenario: Zugriff beim E-Mail-Provider abgelehnt
+- **WHEN** Benutzer:in in den Einstellungen „E-Mail-Konto verbinden“ wählt und den Zugriff beim E-Mail-Provider ablehnt
+- **THEN** verbindet M2 kein E-Mail-Konto und zeigt den Hinweis an, dass der Zugriff abgelehnt wurde
+
+### Requirement: E-Mail versenden
+M2 SHALL Benutzer:innen ermöglichen, über ein verbundenes E-Mail-Konto eine E-Mail zu versenden.
+
+Quelle: F-10 · Eigene Idee (Übung 1)
+
+#### Scenario: E-Mail senden
+- **WHEN** Benutzer:in ein verbundenes E-Mail-Konto als Absender wählt, Empfängeradresse, Betreff und Text eingibt und „Senden“ wählt
+- **THEN** versendet M2 die E-Mail über das gewählte verbundene E-Mail-Konto und zeigt den Hinweis „E-Mail gesendet“ an
+
+#### Scenario: E-Mail mit Dateianhang senden
+- **WHEN** Benutzer:in zusätzlich zu Empfängeradresse, Betreff und Text ein Dokument als Dateianhang auswählt und „Senden“ wählt
+- **THEN** versendet M2 die E-Mail samt Dateianhang über das gewählte verbundene E-Mail-Konto und zeigt den Hinweis „E-Mail gesendet“ an
+
+### Requirement: Weiterleitung als E-Mail
+M2 SHALL Benutzer:innen ermöglichen, eine Chat-Nachricht über ein verbundenes E-Mail-Konto als E-Mail weiterzuleiten.
+
+Quelle: F-12 · Eigene Idee (Übung 1)
+
+#### Scenario: Chat-Nachricht weiterleiten
+- **WHEN** Benutzer:in bei einer Chat-Nachricht „Als E-Mail weiterleiten“ wählt
+- **THEN** öffnet M2 einen E-Mail-Entwurf, der den Text der Chat-Nachricht enthält
+
+#### Scenario: Weiterleitung ohne verbundenes E-Mail-Konto
+- **WHEN** Benutzer:in bei einer Chat-Nachricht „Als E-Mail weiterleiten“ wählt und kein E-Mail-Konto verbunden ist
+- **THEN** öffnet M2 keinen E-Mail-Entwurf, zeigt einen Hinweis an und bietet an, ein E-Mail-Konto zu verbinden
