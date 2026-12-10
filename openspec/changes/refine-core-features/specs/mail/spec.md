@@ -31,6 +31,12 @@ Quelle: F-10 · Eigene Idee (Übung 1)
 ### Requirement: Weiterleitung als E-Mail
 M2 SHALL Benutzer:innen ermöglichen, eine Chat-Nachricht über ein verbundenes E-Mail-Konto als E-Mail weiterzuleiten.
 
+
+
+#### Scenario: E-Mail-Anhang überschreitet maximale Dateigröße
+- **WHEN** Benutzer:in beim Erstellen einer E-Mail einen Dateianhang auswählt, dessen Dateigröße die maximal erlaubte Dateigröße überschreitet
+- **THEN** fügt M2 den Anhang nicht hinzu und zeigt einen Hinweis an, dass die maximale Dateigröße überschritten wurde
+
 Quelle: F-12 · Eigene Idee (Übung 1)
 
 #### Scenario: Chat-Nachricht weiterleiten
@@ -40,3 +46,7 @@ Quelle: F-12 · Eigene Idee (Übung 1)
 #### Scenario: Weiterleitung ohne verbundenes E-Mail-Konto
 - **WHEN** Benutzer:in bei einer Chat-Nachricht „Als E-Mail weiterleiten“ wählt und kein E-Mail-Konto verbunden ist
 - **THEN** öffnet M2 keinen E-Mail-Entwurf, zeigt einen Hinweis an und bietet an, ein E-Mail-Konto zu verbinden
+- 
+#### Scenario: Empfänger ohne verknüpftes E-Mail-Konto
+- **WHEN** Benutzer:in eine Chat-Nachricht als E-Mail weiterleiten möchte und für den Empfänger kein E-Mail-Konto verfügbar ist
+- **THEN** informiert M2 die Benutzer:in darüber, dass keine E-Mail-Adresse des Empfängers verfügbar ist, und ermöglicht die Eingabe einer Empfängeradresse

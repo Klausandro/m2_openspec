@@ -16,3 +16,4 @@ Stand nach Einarbeitung des Feedbacks aus dem Feedbackgespräch (eindeutige IDs)
 | F-10 | E-Mails versenden | Benutzer:innen können über ein verbundenes E-Mail-Konto E-Mails schreiben und versenden, auch mit Dateianhängen. | Basismerkmal | Eigene Idee |
 | F-11 | E-Mails empfangen und lesen | Benutzer:innen können eingehende E-Mails ihrer verbundenen E-Mail-Konten direkt in M2 lesen. | Basismerkmal | Eigene Idee |
 | F-12 | Chat-Nachrichten als E-Mail weiterleiten | Benutzer:innen können eine Chat-Nachricht auswählen und über ein verbundenes E-Mail-Konto als E-Mail weiterleiten. | Begeisterungsmerkmal | Eigene Idee |
+| F-13| E-Mail Verkehr als Chat darstellen  | Benutzer:innen können den E-Mail-Verkehr mit einer anderen Person in einer Chat-Ansicht einsehen                                                                                         | Leistungsmerkmal   | Eigene Idee            |

@@ -34,6 +34,10 @@ Begründung der MODIFIED Requirements: Bei allen MODIFIED Requirements bleibt di
 
 <!-- Dieser Abschnitt wird von einem anderen Gruppenmitglied ausgefüllt, nicht von der KI. -->
 
-- **Reviewer:in:**
-- **Datum:**
+- **Reviewer:in: Rauer Marcel** 
+- **Datum: 10.12.2026**
 - **Änderungen:**
+- Änderungen wurde überprüft. Die Fehler und Szenarien für Registrieren, Anmelden, Passwort zurücksetzen, E-Mail-Konto verbinden, E-Mail versenden, E-Mail weiterleiten, Chat-Nachricht senden, Medien senden, Sprachnachricht senden, Chat-Nachricht diktieren wurden überprüft. 
+- Bei Chat-Nachricht senden wurden 2 Szenarien hinzugefügt, bei denen definiert wurde, wie die Anzeige für eine erfolgreiche und nicht erfolgreich gesendete Nachricht aussieht.
+- Bei Weiterleiten als E-Mail wurden Szenarien hinzugefügt die beschreiben was passiert, wenn der Dateianhang für eine E-Mail zu groß ist und was passiert, wenn der Empfänger kein E-Mail Konto verknüpft hat.
+- Weitere Spezifikationen wurden für die Gültigkeitsdauer der Passwort-Zurücksetzen-SMS und für die dauerhafte Anzeige der Möglichkeit, das Passwort zurückzusetzen, hinzugefügt.

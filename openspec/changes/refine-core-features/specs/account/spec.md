@@ -50,3 +50,15 @@ Quelle: F-01 (abgeleitet) · Marktrecherche (WhatsApp, Telegram)
 #### Scenario: Falscher SMS-Code
 - **WHEN** Benutzer:in beim Zurücksetzen einen SMS-Code eingibt, der nicht mit dem gesendeten Code übereinstimmt
 - **THEN** ändert M2 das Passwort nicht und zeigt den Hinweis an, dass der Code falsch ist
+
+#### Scenario: Passwort zurücksetzen direkt am Anmeldebildschirm
+- **WHEN** Benutzer:in den Anmeldebildschirm öffnet
+- **THEN** zeigt M2 zusätzlich zu den Anmeldefeldern dauerhaft die Option „Passwort zurücksetzen“ an
+
+#### Scenario: SMS-Code abgelaufen
+- **WHEN** Benutzer:in beim Zurücksetzen des Passworts einen SMS-Code eingibt, dessen Gültigkeitsdauer überschritten wurde
+- **THEN** ändert M2 das Passwort nicht und zeigt einen Hinweis an, dass der SMS-Code abgelaufen ist
+
+#### Scenario: Neuen SMS-Code anfordern
+- **WHEN** Benutzer:in einen abgelaufenen SMS-Code verwendet und „Neuen Code anfordern“ auswählt
+- **THEN** stellt M2 einen neuen SMS-Code zur Verfügung und setzt dessen Gültigkeitsdauer erneut in Gang

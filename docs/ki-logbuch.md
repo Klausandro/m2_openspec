@@ -85,3 +85,52 @@
 **Prüfung:** Eigene Entwürfe (jeweils als Commit vor dem KI-Review) mit den überarbeiteten Versionen verglichen; Quellen mit docs/uebung1-featureliste.md abgeglichen; openspec validate --strict <Ergebnis eintragen>
 
 **Erkenntnis:** Durch das selbst schreiben der Specs immer eine von mir gemachte Basis welche dann mit KI Input gut verfeinart wurde. Upgraded die Qualität sehr und auch die Formulierungsweise. 
+
+---
+
+## Eintrag 3 – 10.12.2026, Marcel Rauer
+
+**Werkzeug & Modell** ChatGPT
+
+**Ziel** Szenarien formattieren
+
+**Prompts**
+Bei Chat-Nachricht senden wäre eine weitere Spezifikation für die Anzeige, dass eine Nachricht versendet oder nicht versendet wurde, empfehlenswert.
+Bei Weiterleiten als E-Mail könnte noch genauer spezifiziert werden was passiert, wenn der Empfänger keine E-Mail mit seinem Account verknüpft hat, auch die maximale Dateigröße soll bei einer E-Mail mit Anhang kontrolliert und begrenzt werden.
+Weitere Spezifikationen für die Dauer der Gültigkeit der SMS für das Zurücksetzen des Passworts, aber auch dass die Option "Passwort zurücksetzen" immer bereits am Anmelde-Screen zu sehen ist, sind empfehlenswert. kannst du mir diese Szenarien schön formattieren für meine Delta Spec dateien in md format
+
+**Ergebnis** 
+die md-formattierten Szenarien für die Delta Specs
+#### Scenario: Passwort zurücksetzen direkt am Anmeldebildschirm
+- **WHEN** Benutzer:in den Anmeldebildschirm öffnet
+- **THEN** zeigt M2 zusätzlich zu den Anmeldefeldern dauerhaft die Option „Passwort zurücksetzen“ an
+
+#### Scenario: SMS-Code abgelaufen
+- **WHEN** Benutzer:in beim Zurücksetzen des Passworts einen SMS-Code eingibt, dessen Gültigkeitsdauer überschritten wurde
+- **THEN** ändert M2 das Passwort nicht und zeigt einen Hinweis an, dass der SMS-Code abgelaufen ist
+
+#### Scenario: Neuen SMS-Code anfordern
+- **WHEN** Benutzer:in einen abgelaufenen SMS-Code verwendet und „Neuen Code anfordern“ auswählt
+- **THEN** stellt M2 einen neuen SMS-Code zur Verfügung und setzt dessen Gültigkeitsdauer erneut in Gang
+
+#### Scenario: Empfänger ohne verknüpftes E-Mail-Konto
+- **WHEN** Benutzer:in eine Chat-Nachricht als E-Mail weiterleiten möchte und für den Empfänger kein E-Mail-Konto verfügbar ist
+- **THEN** informiert M2 die Benutzer:in darüber, dass keine E-Mail-Adresse des Empfängers verfügbar ist, und ermöglicht die Eingabe einer Empfängeradresse
+
+#### Scenario: E-Mail-Anhang überschreitet maximale Dateigröße
+- **WHEN** Benutzer:in beim Erstellen einer E-Mail einen Dateianhang auswählt, dessen Dateigröße die maximal erlaubte Dateigröße überschreitet
+- **THEN** fügt M2 den Anhang nicht hinzu und zeigt einen Hinweis an, dass die maximale Dateigröße überschritten wurde
+
+#### Scenario: Erfolgreich versendete Nachricht anzeigen
+- **WHEN** eine Chat-Nachricht erfolgreich an den Chat übermittelt wurde
+- **THEN** zeigt M2 bei der Chat-Nachricht den Status „Gesendet“ mit einem grünen Haken neben der Nachricht an
+
+#### Scenario: Nicht versendete Nachricht anzeigen
+- **WHEN** eine Chat-Nachricht aufgrund einer fehlenden Internetverbindung nicht versendet werden kann
+- **THEN** zeigt M2 bei der Chat-Nachricht den Status „Nicht gesendet“ mit einem roten Rufzeichen an
+
+**Bewertung**
+
+**Prüfung**
+
+**Erkenntnis**

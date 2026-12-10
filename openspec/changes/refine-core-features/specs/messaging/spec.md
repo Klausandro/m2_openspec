@@ -23,6 +23,14 @@ Quelle: F-02 · Marktrecherche (WhatsApp)
 - **WHEN** die Internetverbindung wieder besteht und eine als "nicht gesendet" markierte Chat-Nachricht vorliegt
 - **THEN** sendet M2 die Chat-Nachricht automatisch und entfernt die Markierung "nicht gesendet"
 
+#### Scenario: Erfolgreich versendete Nachricht anzeigen
+- **WHEN** eine Chat-Nachricht erfolgreich an den Chat übermittelt wurde
+- **THEN** zeigt M2 bei der Chat-Nachricht den Status „Gesendet“ mit einem grünen Haken neben der Nachricht an
+
+#### Scenario: Nicht versendete Nachricht anzeigen
+- **WHEN** eine Chat-Nachricht aufgrund einer fehlenden Internetverbindung nicht versendet werden kann
+- **THEN** zeigt M2 bei der Chat-Nachricht den Status „Nicht gesendet“ mit einem roten Rufzeichen an
+
 ### Requirement: Medien senden
 M2 SHALL Benutzer:innen ermöglichen, Medien in einem Chat zu senden.
 
