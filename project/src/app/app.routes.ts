@@ -21,5 +21,10 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./pages/chats/chats').then((m) => m.Chats),
   },
+  {
+    path: 'profil',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/profil/profil').then((m) => m.Profil),
+  },
   { path: '**', redirectTo: 'chats' },
 ];

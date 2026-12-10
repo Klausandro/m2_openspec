@@ -60,8 +60,19 @@ import { MockBackend } from '../../mock-backend';
                 type="password"
                 formControlName="neuesPasswort"
                 autocomplete="new-password"
+                aria-describedby="neu-hinweis"
                 class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
               />
+              <p
+                id="neu-hinweis"
+                [class]="
+                  passwortZuKurz()
+                    ? 'mt-1 text-sm text-red-700'
+                    : 'mt-1 text-sm text-slate-500'
+                "
+              >
+                Mindestens 10 Zeichen.
+              </p>
             </div>
             <button
               type="submit"
@@ -105,8 +116,14 @@ export class ResetPassword {
 
   protected readonly schritt2 = this.fb.nonNullable.group({
     code: ['', Validators.required],
-    neuesPasswort: ['', [Validators.required, Validators.minLength(6)]],
+    neuesPasswort: ['', [Validators.required, Validators.minLength(10)]],
   });
+
+  /** true, wenn das Feld für das neue Passwort berührt wurde und zu kurz ist. */
+  protected passwortZuKurz(): boolean {
+    const control = this.schritt2.controls.neuesPasswort;
+    return control.touched && control.hasError('minlength');
+  }
 
   protected codeAnfordern(): void {
     this.fehler.set(null);
@@ -129,7 +146,7 @@ export class ResetPassword {
     this.fehler.set(null);
     if (this.schritt2.invalid) {
       this.schritt2.markAllAsTouched();
-      this.fehler.set('Bitte Code und neues Passwort (mindestens 6 Zeichen) eingeben.');
+      this.fehler.set('Bitte Code und neues Passwort (mindestens 10 Zeichen) eingeben.');
       return;
     }
     const benutzername = this.schritt1.getRawValue().benutzername;

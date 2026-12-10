@@ -143,6 +143,46 @@ type Auswahl =
             @if (kontoFehler(); as text) {
               <p role="alert" class="mt-2 text-sm text-red-700">{{ text }}</p>
             }
+
+            @if (verbindenHinweis(); as hinweis) {
+              <div
+                role="dialog"
+                aria-labelledby="verbinden-hinweis-titel"
+                class="mt-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm"
+              >
+                <h3 id="verbinden-hinweis-titel" class="mb-1 font-medium text-amber-900">
+                  Hinweis zum Datenzugriff
+                </h3>
+                <p class="mb-2 text-slate-700">
+                  Zum Verbinden von {{ hinweis.adresse }} greift M2 auf folgende Daten des
+                  E-Mail-Kontos zu:
+                </p>
+                <ul class="mb-3 list-disc pl-5 text-slate-700">
+                  <li>E-Mail-Adresse des E-Mail-Kontos</li>
+                  <li>empfangene und gesendete E-Mails (Absender, Empfänger, Betreff, Inhalt)</li>
+                  <li>Dateianhänge der E-Mails</li>
+                </ul>
+                <p class="mb-3 text-slate-700">
+                  Das E-Mail-Konto wird erst nach deiner Bestätigung verbunden.
+                </p>
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    (click)="verbindenBestaetigen()"
+                    class="rounded-md bg-slate-700 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800"
+                  >
+                    Bestätigen und verbinden
+                  </button>
+                  <button
+                    type="button"
+                    (click)="verbindenAblehnen()"
+                    class="rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"
+                  >
+                    Ablehnen
+                  </button>
+                </div>
+              </div>
+            }
           </div>
         </aside>
 
@@ -342,6 +382,10 @@ export class Chats {
   protected readonly weiterleitenFehler = signal<string | null>(null);
   protected readonly antwortZiel = signal<Email | null>(null);
   protected readonly antwortFehler = signal<string | null>(null);
+  /** Ausstehende Verbindung eines E-Mail-Kontos, die auf Bestätigung des Hinweises wartet. */
+  protected readonly verbindenHinweis = signal<{ adresse: string; provider: EmailProvider } | null>(
+    null,
+  );
 
   protected readonly nachrichten = computed(() => {
     const a = this.auswahl();
@@ -453,13 +497,27 @@ export class Chats {
       this.kontoFehler.set('Bitte eine gültige E-Mail-Adresse angeben.');
       return;
     }
+    // Art. 13: Vor dem Verbinden zuerst den Hinweis zum Datenzugriff anzeigen.
     const { adresse, provider } = this.kontoForm.getRawValue();
-    const ergebnis = this.backend.emailKontoVerbinden(adresse, provider);
+    this.verbindenHinweis.set({ adresse, provider });
+  }
+
+  /** Bestätigt den Hinweis und verbindet das E-Mail-Konto anschließend. */
+  protected verbindenBestaetigen(): void {
+    const ausstehend = this.verbindenHinweis();
+    if (!ausstehend) return;
+    const ergebnis = this.backend.emailKontoVerbinden(ausstehend.adresse, ausstehend.provider);
+    this.verbindenHinweis.set(null);
     if (!ergebnis.ok) {
       this.kontoFehler.set(ergebnis.fehler);
       return;
     }
     this.kontoForm.reset({ adresse: '', provider: 'Gmail' });
+  }
+
+  /** Lehnt den Hinweis ab; es wird kein E-Mail-Konto verbunden. */
+  protected verbindenAblehnen(): void {
+    this.verbindenHinweis.set(null);
   }
 
   protected weiterleitenOeffnen(text: string): void {

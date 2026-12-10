@@ -57,8 +57,19 @@ import { MockBackend } from '../../mock-backend';
               type="password"
               formControlName="passwort"
               autocomplete="new-password"
+              aria-describedby="passwort-hinweis"
               class="w-full rounded-md border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
             />
+            <p
+              id="passwort-hinweis"
+              [class]="
+                passwortZuKurz()
+                  ? 'mt-1 text-sm text-red-700'
+                  : 'mt-1 text-sm text-slate-500'
+              "
+            >
+              Mindestens 10 Zeichen.
+            </p>
           </div>
 
           <div>
@@ -109,8 +120,14 @@ export class Register {
     anzeigename: ['', Validators.required],
     benutzername: ['', Validators.required],
     telefonnummer: ['', Validators.required],
-    passwort: ['', [Validators.required, Validators.minLength(6)]],
+    passwort: ['', [Validators.required, Validators.minLength(10)]],
   });
+
+  /** true, wenn das Passwortfeld berührt wurde und die Mindestlänge unterschreitet. */
+  protected passwortZuKurz(): boolean {
+    const control = this.form.controls.passwort;
+    return control.touched && control.hasError('minlength');
+  }
 
   protected bildGewaehlt(ereignis: Event): void {
     const datei = (ereignis.target as HTMLInputElement).files?.[0];
@@ -127,7 +144,7 @@ export class Register {
     this.fehler.set(null);
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.fehler.set('Bitte alle Pflichtfelder ausfüllen (Passwort mindestens 6 Zeichen).');
+      this.fehler.set('Bitte alle Pflichtfelder ausfüllen (Passwort mindestens 10 Zeichen).');
       return;
     }
     const werte = this.form.getRawValue();

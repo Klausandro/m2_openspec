@@ -18,7 +18,7 @@ describe('MockBackend', () => {
       anzeigename: 'Carla',
       benutzername: 'carla',
       telefonnummer: '+43 1 234',
-      passwort: 'geheim1',
+      passwort: 'geheim1234',
     });
     expect(r.ok).toBe(true);
     expect(backend.angemeldet()).toBe('carla');
@@ -29,7 +29,7 @@ describe('MockBackend', () => {
       anzeigename: 'Andere Anna',
       benutzername: 'anna',
       telefonnummer: '+43 1 999',
-      passwort: 'geheim1',
+      passwort: 'geheim1234',
     });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.fehler).toContain('vergeben');
@@ -67,14 +67,14 @@ describe('MockBackend', () => {
     const code = backend.resetCodeAnfordern('anna');
     expect(code.ok).toBe(true);
     if (!code.ok) return;
-    const reset = backend.resetPasswort('anna', code.code, 'neuesPw1');
+    const reset = backend.resetPasswort('anna', code.code, 'neuesPw1234');
     expect(reset.ok).toBe(true);
-    expect(backend.login('anna', 'neuesPw1').ok).toBe(true);
+    expect(backend.login('anna', 'neuesPw1234').ok).toBe(true);
   });
 
   it('ändert das Passwort bei falschem SMS-Code nicht', () => {
     backend.resetCodeAnfordern('anna');
-    const reset = backend.resetPasswort('anna', '000000', 'neuesPw1');
+    const reset = backend.resetPasswort('anna', '000000', 'neuesPw1234');
     expect(reset.ok).toBe(false);
     expect(backend.login('anna', 'passwort123').ok).toBe(true);
   });
@@ -85,7 +85,7 @@ describe('MockBackend', () => {
       const code = backend.resetCodeAnfordern('anna');
       if (!code.ok) throw new Error('Code erwartet');
       vi.advanceTimersByTime(31_000);
-      const reset = backend.resetPasswort('anna', code.code, 'neuesPw1');
+      const reset = backend.resetPasswort('anna', code.code, 'neuesPw1234');
       expect(reset.ok).toBe(false);
       if (!reset.ok) expect(reset.fehler).toContain('abgelaufen');
     } finally {
@@ -96,14 +96,14 @@ describe('MockBackend', () => {
   // --- Chat-Nachricht senden (messaging) ---
 
   it('markiert eine Chat-Nachricht online als gesendet', () => {
-    backend.register({ anzeigename: 'Carla', benutzername: 'carla', telefonnummer: '+43', passwort: 'geheim1' });
+    backend.register({ anzeigename: 'Carla', benutzername: 'carla', telefonnummer: '+43', passwort: 'geheim1234' });
     const r = backend.nachrichtSenden('anna', 'Hallo');
     expect(r.ok).toBe(true);
     if (r.ok) expect(backend.nachrichtenVon(r.chat.id)[0].status).toBe('gesendet');
   });
 
   it('markiert ohne Verbindung als nicht gesendet und sendet bei Wiederverbindung automatisch', () => {
-    backend.register({ anzeigename: 'Carla', benutzername: 'carla', telefonnummer: '+43', passwort: 'geheim1' });
+    backend.register({ anzeigename: 'Carla', benutzername: 'carla', telefonnummer: '+43', passwort: 'geheim1234' });
     backend.verbindungSetzen(false);
     const r = backend.nachrichtSenden('anna', 'Offline-Nachricht');
     expect(r.ok).toBe(true);
@@ -187,10 +187,83 @@ describe('MockBackend', () => {
   });
 
   it('leitet ohne verbundenes E-Mail-Konto nicht weiter und bietet das Verbinden an', () => {
-    backend.register({ anzeigename: 'Carla', benutzername: 'carla', telefonnummer: '+43', passwort: 'geheim1' });
+    backend.register({ anzeigename: 'Carla', benutzername: 'carla', telefonnummer: '+43', passwort: 'geheim1234' });
     expect(backend.meineEmailKonten().length).toBe(0);
     const r = backend.weiterleitenAlsEmail('Text', 'empfaenger@extern.at');
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.keinKonto).toBe(true);
+  });
+
+  // --- Passwort-Mindestlänge (account, RB-03) ---
+
+  it('lehnt die Registrierung mit einem Passwort unter 10 Zeichen ab', () => {
+    const r = backend.register({
+      anzeigename: 'Dora',
+      benutzername: 'dora',
+      telefonnummer: '+43 1 555',
+      passwort: '123456789', // 9 Zeichen
+    });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.fehler).toContain('10 Zeichen');
+    expect(backend.findeKonto('dora')).toBeUndefined();
+  });
+
+  it('akzeptiert die Registrierung mit einem Passwort von genau 10 Zeichen', () => {
+    const r = backend.register({
+      anzeigename: 'Dora',
+      benutzername: 'dora',
+      telefonnummer: '+43 1 555',
+      passwort: '1234567890', // 10 Zeichen
+    });
+    expect(r.ok).toBe(true);
+    expect(backend.findeKonto('dora')).toBeDefined();
+  });
+
+  it('lehnt beim Zurücksetzen ein neues Passwort unter 10 Zeichen ab', () => {
+    const code = backend.resetCodeAnfordern('anna');
+    expect(code.ok).toBe(true);
+    if (!code.ok) return;
+    const reset = backend.resetPasswort('anna', code.code, '123456789'); // 9 Zeichen
+    expect(reset.ok).toBe(false);
+    if (!reset.ok) expect(reset.fehler).toContain('10 Zeichen');
+    // Altes Passwort gilt weiterhin.
+    expect(backend.login('anna', 'passwort123').ok).toBe(true);
+  });
+
+  // --- Profil bearbeiten (account, F-01) ---
+
+  it('übernimmt Änderungen am Profil in den gespeicherten Zustand', () => {
+    backend.login('anna', 'passwort123');
+    const r = backend.profilBearbeiten({ anzeigename: 'Anna Neu', email: 'anna.neu@example.com' });
+    expect(r.ok).toBe(true);
+    expect(backend.angemeldetesKonto()?.anzeigename).toBe('Anna Neu');
+    expect(backend.angemeldetesKonto()?.email).toBe('anna.neu@example.com');
+    const gespeichert = JSON.parse(localStorage.getItem('m2-prototyp') ?? '{}');
+    const anna = gespeichert.konten.find((k: { benutzername: string }) => k.benutzername === 'anna');
+    expect(anna.anzeigename).toBe('Anna Neu');
+    expect(anna.email).toBe('anna.neu@example.com');
+  });
+
+  // --- M2-Konto löschen (account, DSGVO Art. 17) ---
+
+  it('löscht beim Kontolöschen alle personenbezogenen Daten und meldet ab', () => {
+    backend.login('anna', 'passwort123');
+    backend.nachrichtSenden('ben', 'Hallo Ben'); // legt Chat + Nachricht an
+    expect(backend.meineEmailKonten().length).toBeGreaterThan(0);
+
+    const r = backend.kontoLoeschen();
+    expect(r.ok).toBe(true);
+    expect(backend.angemeldet()).toBeNull();
+    expect(backend.findeKonto('anna')).toBeUndefined();
+
+    // Keine Daten von anna mehr im localStorage.
+    const z = JSON.parse(localStorage.getItem('m2-prototyp') ?? '{}');
+    expect(z.konten.some((k: { benutzername: string }) => k.benutzername === 'anna')).toBe(false);
+    expect(z.chats.some((c: { teilnehmer: string[] }) => c.teilnehmer.includes('anna'))).toBe(false);
+    expect(z.nachrichten.some((n: { vonBenutzername: string }) => n.vonBenutzername === 'anna')).toBe(false);
+    expect(z.emailKonten.some((k: { besitzer: string }) => k.besitzer === 'anna')).toBe(false);
+
+    // Anmeldung mit den alten Daten schlägt fehl.
+    expect(backend.login('anna', 'passwort123').ok).toBe(false);
   });
 });

@@ -13,6 +13,8 @@ export interface Konto {
   passwort: string;
   /** Optionales Profilbild als Data-URL. */
   profilbild?: string;
+  /** Optionale E-Mail-Adresse im Profil (nicht zu verwechseln mit verbundenen E-Mail-Konten). */
+  email?: string;
 }
 
 /** Einzelne Chat-Nachricht in einem Chat. */

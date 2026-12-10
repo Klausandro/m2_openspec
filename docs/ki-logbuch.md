@@ -269,3 +269,38 @@ Der Inhalt wurde auf Veränderungen zum eigegebenen prompt konrolliert, einzige 
 
 **Erkenntnis**
 Das formattieren in .md als auch die grammatikalischen Ausbesserungen sind Sinnvoll für die bestmöglichen Spezifikationen
+
+## Eintrag 9 – 10.12.2026, Erich
+
+**Werkzeug & Modell:**
+- Claude (Claude-App, Modell Claude Opus 5.5): Auswahl der DSGVO-Anforderungen und NFRs, Prompt für den Change
+- Claude Code mit Modellauswahl „Auto“ (Opus 4.8), OpenSpec 2.3.0: Change add-privacy-quality erstellen 
+
+**Ziel:** Iteration 3 (Teil B): DSGVO-Anforderungen und mindestens 3 messbare nicht-funktionale Anforderungen spezifizieren; fehlende Profilseite im Prototyp umsetzen
+
+**Prompts (Auszug):**
+Claude-App:
+- „Jetzt ab zur letzten Iteration“
+- „Bitte mach du mal eine Auswahl“
+
+Claude Code:
+- /openspec-propose add-privacy-quality: „Iteration 3: DSGVO-Anforderungen und messbare nicht-funktionale Anforderungen ergänzen. Nimm ausschließlich die folgenden Punkte auf und erfinde keine weiteren Requirements. DSGVO (RB-01): M2-Konto löschen (Art. 17); Datei mit allen gespeicherten personenbezogenen Daten herunterladen (Art. 15); Hinweis vor dem Verbinden eines E-Mail-Kontos (Art. 13). NFRs: Passwort mindestens 10 Zeichen; Chat-Liste mit 100 Chats innerhalb von 1 Sekunde; 4 von 5 Testpersonen senden erste Chat-Nachricht innerhalb von 60 Sekunden nach der Registrierung; Videoanruf ab 2 Mbit/s mit mindestens 720p. Vorgaben: jede NFR mit Messwert und Prüf-Scenario; tasks.md: Profilseite mit Profil bearbeiten, M2-Konto löschen und Auskunft, Passwortregel, Hinweis vor dem Verbinden eines E-Mail-Kontos“
+- /openspec-apply-change add-privacy-quality
+- /openspec-archive-change add-privacy-quality
+
+**Ergebnis:**
+- Claude-App: Kandidatenliste (4 DSGVO-Anforderungen, 5 NFRs) mit Quellen aus RB-01 bis RB-04 und Übung 1; daraus Auswahl von 3 DSGVO-Anforderungen und 4 NFRs
+- nfr prüfungs md file 
+- openspec/changes/add-privacy-quality/: proposal.md, tasks.md, Delta-Specs für account, mail, messaging, privacy und calls
+- Prototyp (project/): <z. B. Profilseite mit Profil bearbeiten, M2-Konto löschen, Datenauskunft, Passwortregel, Hinweis beim Verbinden eines E-Mail-Kontos;
+
+**Bewertung:**
+- Auswahl und Messwerte (10 Zeichen, 1 Sekunde bei 100 Chats, 60 Sekunden bei 4 von 5 Testpersonen, 720p ab 2 Mbit/s) stammen von der KI; von mir geprüft und <übernommen / angepasst: …>
+- Auswahlkriterium der KI nachvollziehbar: möglichst viele Anforderungen im Prototyp testbar; Verfügbarkeit und Zustellzeit verworfen, da mit Mock-Daten nicht prüfbar
+- Videoqualität übernommen: macht die vage Formulierung „möglichst hohe Bildqualität“ aus F-06 (Übung 1) messbar
+- Die DSGVO-Anforderungen beruhen auf unserer eigenen DSGVO-Tabelle aus Übung 1 (RB-01); „M2-Konto löschen“ stammt ursprünglich aus meinem ersten account-Entwurf
+
+
+**Prüfung:** Delta-Specs mit dem Prompt abgeglichen; DSGVO-Artikel mit der DSGVO-Tabelle aus Übung 1 abgeglichen; openspec validate add-privacy-quality --strict 0 fails
+
+**Erkenntnis:** Wird immer besser und mann kommt in einen gewissen flow 

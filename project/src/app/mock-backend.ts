@@ -35,6 +35,10 @@ export type WeiterleitenErgebnis =
 const STORAGE_KEY = 'm2-prototyp';
 /** Gültigkeitsdauer des SMS-Codes in Millisekunden. */
 const CODE_GUELTIGKEIT_MS = 30_000;
+/** Mindestlänge eines Passworts in Zeichen (RB-03 IT-Sicherheit). */
+export const PASSWORT_MIN_LAENGE = 10;
+/** Hinweistext zur Passwort-Mindestlänge. */
+export const PASSWORT_ZU_KURZ = `Das Passwort muss mindestens ${PASSWORT_MIN_LAENGE} Zeichen lang sein.`;
 
 interface GespeicherterZustand {
   konten: Konto[];
@@ -272,6 +276,9 @@ export class MockBackend {
     if (this.findeKonto(benutzername)) {
       return { ok: false, fehler: 'Dieser Benutzername ist bereits vergeben.' };
     }
+    if (daten.passwort.length < PASSWORT_MIN_LAENGE) {
+      return { ok: false, fehler: PASSWORT_ZU_KURZ };
+    }
     const konto: Konto = {
       id: this.id(),
       anzeigename: daten.anzeigename.trim(),
@@ -317,6 +324,70 @@ export class MockBackend {
     this.speichern();
   }
 
+  // ---- Profil bearbeiten (account, F-01) --------------------------------
+
+  /**
+   * Ändert Anzeigename, Profilbild und E-Mail-Adresse im Profil der
+   * angemeldeten Benutzer:in. Ein undefined-Feld bleibt unverändert.
+   */
+  profilBearbeiten(aenderungen: {
+    anzeigename?: string;
+    profilbild?: string;
+    email?: string;
+  }): { ok: true } | { ok: false; fehler: string } {
+    const ich = this._angemeldet();
+    if (!ich) return { ok: false, fehler: 'Nicht angemeldet.' };
+    this._konten.update((liste) =>
+      liste.map((k) => {
+        if (k.benutzername !== ich) return k;
+        return {
+          ...k,
+          anzeigename: aenderungen.anzeigename?.trim() || k.anzeigename,
+          profilbild: aenderungen.profilbild !== undefined ? aenderungen.profilbild : k.profilbild,
+          email: aenderungen.email !== undefined ? aenderungen.email.trim() : k.email,
+        };
+      }),
+    );
+    this.speichern();
+    return { ok: true };
+  }
+
+  // ---- M2-Konto löschen (account, DSGVO Art. 17) ------------------------
+
+  /**
+   * Löscht das M2-Konto der angemeldeten Benutzer:in samt allen
+   * personenbezogenen Daten (Chats, Chat-Nachrichten, verbundene
+   * E-Mail-Konten und deren E-Mails) und meldet die Benutzer:in ab.
+   */
+  kontoLoeschen(): { ok: true } | { ok: false; fehler: string } {
+    const ich = this._angemeldet();
+    if (!ich) return { ok: false, fehler: 'Nicht angemeldet.' };
+
+    // Chats der Benutzer:in und deren Chat-Nachrichten entfernen.
+    const meineChatIds = new Set(
+      this._chats().filter((c) => c.teilnehmer.includes(ich)).map((c) => c.id),
+    );
+    this._nachrichten.update((liste) =>
+      liste.filter((n) => !meineChatIds.has(n.chatId) && n.vonBenutzername !== ich),
+    );
+    this._chats.update((liste) => liste.filter((c) => !c.teilnehmer.includes(ich)));
+
+    // Verbundene E-Mail-Konten und deren E-Mails entfernen.
+    const meineKontoIds = new Set(
+      this._emailKonten().filter((k) => k.besitzer === ich).map((k) => k.id),
+    );
+    this._emails.update((liste) => liste.filter((e) => !meineKontoIds.has(e.kontoId)));
+    this._emailKonten.update((liste) => liste.filter((k) => k.besitzer !== ich));
+
+    // M2-Konto entfernen und abmelden.
+    this._konten.update((liste) => liste.filter((k) => k.benutzername !== ich));
+    this.fehlversuche.delete(ich);
+    this.codes.delete(ich);
+    this._angemeldet.set(null);
+    this.speichern();
+    return { ok: true };
+  }
+
   // ---- Passwort zurücksetzen (account) ----------------------------------
 
   /** Fordert einen SMS-Code an. Im Prototyp wird der Code zurückgegeben statt versendet. */
@@ -341,6 +412,9 @@ export class MockBackend {
     }
     if (Date.now() > eintrag.ablauf) {
       return { ok: false, fehler: 'Der SMS-Code ist abgelaufen. Bitte neuen Code anfordern.' };
+    }
+    if (neuesPasswort.length < PASSWORT_MIN_LAENGE) {
+      return { ok: false, fehler: PASSWORT_ZU_KURZ };
     }
     this._konten.update((liste) =>
       liste.map((k) => (k.id === konto.id ? { ...k, passwort: neuesPasswort } : k)),

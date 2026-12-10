@@ -19,7 +19,11 @@
       </button>
 
       @if (backend.angemeldetesKonto(); as konto) {
-        <span class="text-slate-700">{{ konto.anzeigename }}</span>
+        <a
+          routerLink="/profil"
+          class="font-medium text-indigo-600 hover:underline"
+          >{{ konto.anzeigename }}</a
+        >
         <button
           type="button"
           (click)="abmelden()"
