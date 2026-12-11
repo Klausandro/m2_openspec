@@ -304,3 +304,50 @@ Claude Code:
 **Prüfung:** Delta-Specs mit dem Prompt abgeglichen; DSGVO-Artikel mit der DSGVO-Tabelle aus Übung 1 abgeglichen; openspec validate add-privacy-quality --strict 0 fails
 
 **Erkenntnis:** Wird immer besser und mann kommt in einen gewissen flow 
+
+
+## Eintrag 10 – 11.12.2026, Omar
+
+**Werkzeug & Modell:** ChatGPT GPT-6
+
+**Ziel:**
+
+Den bestehenden M2-Prototyp auf Funktionalität überprüfen, besonders die Chat-Funktionen und die Verbindung zwischen Messenger und E-Mail. Dabei wollte ich auch schauen, ob unterschiedliche Anwendungsfälle richtig behandelt werden.
+
+**Prompts (inhaltlicher Auszug):**
+
+Ich habe ChatGPT mehrere Screenshots vom Prototyp geschickt und die Testergebnisse analysieren lassen. Dabei ging es hauptsächlich um folgende Fragen:
+
+- Welche Funktionen wurden durch die Tests tatsächlich überprüft?
+- Funktioniert die Weiterleitung einer Chat-Nachricht als E-Mail wie vorgesehen?
+- Warum ist das Antworten in einem E-Mail-Chat in einem Fall nicht möglich, während es bei einer empfangenen E-Mail funktioniert?
+
+**Ergebnis:**
+
+Ich habe mehrere Funktionen im Browser getestet:
+
+- Anmeldung mit einem Demo-Benutzer.
+- Erstellung eines Einzelchats und Versand einer Nachricht.
+- Weiterleitung einer Chat-Nachricht an eine E-Mail-Adresse.
+- Erstellung eines E-Mail-Chats mit dem weitergeleiteten Text.
+- Antworten innerhalb eines E-Mail-Chats.
+
+Beim Testen ist mir aufgefallen, dass das Antworten auf eine weitergeleitete Chat-Nachricht nicht möglich war. Das System zeigte die Meldung „Keine empfangene E-Mail zum Antworten vorhanden“.
+
+Danach habe ich einen bestehenden E-Mail-Chat mit einer empfangenen Nachricht getestet. Dort konnte die Antwort erfolgreich erstellt und angezeigt werden.
+
+**Bewertung:**
+
+Die wichtigsten getesteten Funktionen haben grundsätzlich funktioniert. Interessant war besonders das unterschiedliche Verhalten beim Antworten auf E-Mails.
+
+Die KI hat bei der Einordnung der Ergebnisse geholfen. Ich habe mich entschieden, den bestehenden Code vorerst nicht zu verändern, sondern die Funktionen und ihr Verhalten zuerst genauer zu überprüfen.
+
+**Prüfung:**
+
+Die Funktionen wurden manuell im Browser getestet und die Ergebnisse mit Screenshots festgehalten. Dabei wurden sowohl erfolgreiche Aktionen als auch eine Fehlermeldung überprüft.
+
+Die E-Mail-Funktionen verwenden Mock-Daten. Ein tatsächlicher Versand über Gmail oder Outlook wurde nicht getestet.
+
+**Erkenntnis:**
+
+Ich habe festgestellt, dass man beim Testen nicht nur schauen sollte, ob eine Funktion grundsätzlich funktioniert, sondern auch, wie sich das System in unterschiedlichen Situationen verhält. Die KI war hilfreich, um die Ergebnisse besser einzuordnen. Die endgültige Bewertung muss aber anhand der tatsächlichen Tests erfolgen.
