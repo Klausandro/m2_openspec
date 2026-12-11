@@ -407,3 +407,55 @@ Die automatisierten Tests wurden im Rahmen dieser Dokumentationsänderung nicht 
 Mir ist aufgefallen, dass eine gute Dokumentation genauso wichtig sein kann wie die eigentliche Umsetzung. Auch wenn ein Prototyp funktioniert, muss für andere Personen nachvollziehbar sein, wie er gestartet wird und welche Funktionen tatsächlich unterstützt werden.
 
 Die KI hat mir geholfen, diese Informationen übersichtlich zu strukturieren. Die inhaltliche Überprüfung anhand unserer Anwendung blieb dabei meine Aufgabe.
+
+
+## Eintrag 12 – 11.12.2026, Omar
+
+**Werkzeug & Modell:** ChatGPT GPT-6, OpenSpec CLI 2.3.0
+
+**Ziel:**
+
+Ein Problem, das ich beim Testen des M2Chat-Prototyps entdeckt habe, als Rückkopplungs-Change in OpenSpec dokumentieren.
+
+**Prompts (inhaltlicher Auszug):**
+
+Ich habe ChatGPT das Problem mit dem Antwortfeld im E-Mail-Chat beschrieben. Beim Testen wurde das Feld „Antwort schreiben“ angezeigt, obwohl im Chat nur gesendete E-Mails vorhanden waren. Beim Senden erschien eine Fehlermeldung.
+
+Mit ChatGPT habe ich besprochen, wie man dieses Verhalten verbessern und als Änderung der bestehenden Spezifikation festhalten kann.
+
+Außerdem habe ich nachgefragt, wie andere Gruppenmitglieder den Test wiederholen können, da die verwendete Testadresse `test@example.com` nicht automatisch bei ihnen vorhanden ist.
+
+**Ergebnis:**
+
+Ich habe den OpenSpec-Change `clarify-email-reply-availability` erstellt.
+
+Dazu gehören:
+
+- `proposal.md` mit der Beschreibung des Problems und der geplanten Änderung.
+- `specs/mail/spec.md` mit zwei zusätzlichen Scenarios.
+- `design.md` mit der geplanten technischen Umsetzung und den Testfällen.
+- `tasks.md` mit den Aufgaben für Review, Umsetzung und Tests.
+
+Die geplante Änderung ist, das Antwortfeld auszublenden, wenn im E-Mail-Chat keine empfangene E-Mail vorhanden ist.
+
+Den Change habe ich mit OpenSpec validiert, anschließend committed und auf GitHub gepusht.
+
+**Bewertung:**
+
+Die Vorschläge von ChatGPT waren eine gute Grundlage für die Spezifikation. Ich habe mich bewusst für eine kleine Anpassung entschieden, statt eine komplett neue E-Mail-Funktion einzubauen.
+
+Die Testbeschreibung habe ich angepasst, damit andere Gruppenmitglieder den Fehler auch auf ihren eigenen Computern nachvollziehen können.
+
+Der Programmcode wurde bei diesem Schritt noch nicht verändert. Review und Umsetzung durch das Team stehen noch aus.
+
+**Prüfung:**
+
+Die OpenSpec-Dateien wurden mit `openspec validate clarify-email-reply-availability --strict` überprüft. Die Validierung war erfolgreich.
+
+Zusätzlich habe ich kontrolliert, dass die Dateien auf GitHub vorhanden sind.
+
+Die neue Funktion wurde noch nicht getestet, da die Änderung im Prototyp noch nicht umgesetzt ist.
+
+**Erkenntnis:**
+
+Beim Testen können Probleme auffallen, die in der ursprünglichen Spezifikation nicht genau beschrieben wurden. Mit einem Rückkopplungs-Change kann man diese zuerst dokumentieren und klar festlegen, was geändert werden soll, bevor jemand den Code anpasst.
