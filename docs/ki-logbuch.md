@@ -351,3 +351,59 @@ Die E-Mail-Funktionen verwenden Mock-Daten. Ein tatsächlicher Versand über Gma
 **Erkenntnis:**
 
 Ich habe festgestellt, dass man beim Testen nicht nur schauen sollte, ob eine Funktion grundsätzlich funktioniert, sondern auch, wie sich das System in unterschiedlichen Situationen verhält. Die KI war hilfreich, um die Ergebnisse besser einzuordnen. Die endgültige Bewertung muss aber anhand der tatsächlichen Tests erfolgen.
+
+
+---
+
+## Eintrag 11 – 11.12.2026, Omar
+
+**Werkzeug & Modell:** ChatGPT GPT-6
+
+**Ziel:**
+
+Die Dokumentation des M2Chat-Prototyps verbessern. Ziel war es, eine verständliche README zu erstellen, damit andere Personen unsere Anwendung ohne zusätzliche Erklärungen starten und testen können.
+
+**Prompts (inhaltlicher Auszug):**
+
+Ich habe ChatGPT die bisherige README des Angular-Projekts gezeigt und um Unterstützung bei der Anpassung an unseren M2Chat-Prototyp gebeten.
+
+Dabei ging es hauptsächlich um folgende Punkte:
+
+- Die vorhandene Angular-README durch eine passende Projektdokumentation ersetzen.
+- Die Startanleitung und die Demo-Benutzer verständlich beschreiben.
+- Die vorhandenen Funktionen des Prototyps zusammenfassen.
+- Die Unterschiede zwischen Mock-Backend und einer echten Anwendung korrekt erklären.
+
+Anschließend habe ich mir die einzelnen Abschnitte der neuen README noch einmal erklären lassen.
+
+**Ergebnis:**
+
+Die bisherige `project/README.md` enthielt nur den automatisch generierten Angular-Text.
+
+Mit Unterstützung von ChatGPT habe ich die README für unser M2Chat-Projekt überarbeitet.
+
+Die neue Dokumentation enthält eine Projektbeschreibung, die Voraussetzungen, die Startbefehle, die Demo-Benutzer Anna und Ben sowie eine Übersicht der testbaren Funktionen.
+
+Zusätzlich wird erklärt, dass Nachrichten im Browser gespeichert werden und die E-Mail-Funktionen derzeit nur simuliert sind.
+
+**Bewertung:**
+
+Den Vorschlag der KI habe ich als Grundlage übernommen und mit den Funktionen verglichen, die ich bereits selbst im Browser getestet hatte.
+
+Besonders wichtig fand ich die klare Beschreibung der technischen Einschränkungen. Der Prototyp soll nicht den Eindruck erwecken, dass bereits ein echter E-Mail-Versand oder eine zentrale Datenbank vorhanden ist.
+
+Am Programmcode habe ich nichts verändert, da es bei dieser Aufgabe um die Dokumentation ging.
+
+**Prüfung:**
+
+Die beschriebenen Startbefehle hatte ich bereits zuvor erfolgreich ausgeführt.
+
+Auch die Anmeldung, die Chat-Funktionen und die simulierte E-Mail-Weiterleitung hatte ich zuvor im Browser getestet. Dadurch konnte ich die Beschreibung mit dem tatsächlichen Verhalten des Prototyps vergleichen.
+
+Die automatisierten Tests wurden im Rahmen dieser Dokumentationsänderung nicht erneut ausgeführt.
+
+**Erkenntnis:**
+
+Mir ist aufgefallen, dass eine gute Dokumentation genauso wichtig sein kann wie die eigentliche Umsetzung. Auch wenn ein Prototyp funktioniert, muss für andere Personen nachvollziehbar sein, wie er gestartet wird und welche Funktionen tatsächlich unterstützt werden.
+
+Die KI hat mir geholfen, diese Informationen übersichtlich zu strukturieren. Die inhaltliche Überprüfung anhand unserer Anwendung blieb dabei meine Aufgabe.
