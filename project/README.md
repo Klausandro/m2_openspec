@@ -1,59 +1,69 @@
-# Project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+# M2Chat – Prototyp
 
-## Development server
+## Beschreibung
 
-To start a local development server, run:
+M2Chat ist ein Prototyp für einen Messenger, der normale Chats und E-Mail-Funktionen kombiniert.
 
-```bash
-ng serve
-```
+Die Anwendung wurde mit Angular entwickelt und verwendet ein Mock-Backend. Es gibt derzeit keine echte Backend-Datenbank oder Anbindung an Gmail und Outlook.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Voraussetzungen
 
-## Code scaffolding
+- Node.js und npm
+- Ein Webbrowser
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Anwendung starten
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Das Terminal im Hauptverzeichnis des Repositorys öffnen:
 
 ```bash
-ng generate --help
+cd project
+npm ci
+npm start
 ```
 
-## Building
+Falls das Terminal bereits im Ordner `project` geöffnet ist, kann `cd project` übersprungen werden.
 
-To build the project run:
+Anschließend die Anwendung im Browser öffnen:
+
+http://localhost:4200/
+
+## Demo-Benutzer
+
+Für die Anmeldung stehen zwei Testbenutzer zur Verfügung:
+
+| Benutzername | Passwort |
+|---|---|
+| anna | passwort123 |
+| ben | passwort123 |
+
+Diese Zugangsdaten sind nur für den Prototyp vorgesehen.
+
+## Funktionen
+
+Im Prototyp können unter anderem folgende Funktionen getestet werden:
+
+- Anmeldung mit Demo-Benutzern
+- Einzelchats erstellen und Nachrichten senden
+- Nachrichten im Offline-Modus vormerken
+- Automatisches Senden nach dem Wechsel auf Online
+- Chat-Nachrichten als E-Mail weiterleiten
+- E-Mail-Chats anzeigen und auf empfangene E-Mails antworten
+
+## Datenspeicherung
+
+Die Daten werden im localStorage des Browsers gespeichert.
+
+Dadurch bleiben Nachrichten nach dem Schließen des Browsers erhalten. Auf anderen Computern sind diese Daten nicht automatisch verfügbar.
+
+Die E-Mail-Funktionen verwenden Mock-Daten. Ein echter Versand über Gmail oder Outlook findet nicht statt.
+
+## Tests
+
+Die automatisierten Tests können im Ordner `project` mit folgendem Befehl gestartet werden:
 
 ```bash
-ng build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Die manuellen Tests und der Vergleich mit den OpenSpec-Szenarien sind in `../docs/spec-abgleich.md` dokumentiert.
