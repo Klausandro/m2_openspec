@@ -459,3 +459,99 @@ Die neue Funktion wurde noch nicht getestet, da die Änderung im Prototyp noch n
 **Erkenntnis:**
 
 Beim Testen können Probleme auffallen, die in der ursprünglichen Spezifikation nicht genau beschrieben wurden. Mit einem Rückkopplungs-Change kann man diese zuerst dokumentieren und klar festlegen, was geändert werden soll, bevor jemand den Code anpasst.
+
+
+## Eintrag 13 – 12.12.2026, Omar
+
+**Werkzeug & Modell:** ChatGPT GPT-6
+
+**Ziel:**
+
+Den M2Chat-Prototyp genauer testen und die Ergebnisse mit den
+OpenSpec-Szenarien vergleichen. Außerdem wollte ich Screenshots
+als Nachweise für Teil C vorbereiten.
+
+**Prompts (inhaltlicher Auszug):**
+
+Ich habe ChatGPT während der Tests Screenshots geschickt und
+die Ergebnisse mit den Requirements vergleichen lassen.
+
+Dabei ging es unter anderem um folgende Fragen:
+
+- Welche OpenSpec-Szenarien wurden tatsächlich erfüllt?
+- Welche Screenshots brauchen wir für die Dokumentation?
+- Warum wird die Weiterleitung ohne verbundenes E-Mail-Konto
+  nur teilweise erfüllt?
+- Wie kann ich überprüfen, ob zitierte E-Mail-Texte
+  in der Chat-Ansicht ausgeblendet werden?
+- Wie kann ich den Spec-Abgleich übersichtlicher dokumentieren?
+
+**Ergebnis:**
+
+Ich habe den Prototyp auf einem zweiten Rechner gestartet
+und die automatisierten Tests ausgeführt.
+
+Ergebnis: 30 Tests erfolgreich, 0 fehlgeschlagen.
+
+Danach habe ich verschiedene Funktionen manuell getestet,
+unter anderem:
+
+- Chat-Nachrichten senden und empfangen.
+- Nachrichten im Offline-Modus senden.
+- Automatisches Senden nach dem Wechsel auf Online.
+- Chat-Nachrichten als E-Mail weiterleiten.
+- E-Mail-Chats und Antworten auf empfangene E-Mails.
+- Antworten auf eine bestimmte ältere E-Mail.
+- Hinweise und Bestätigung beim Verbinden eines E-Mail-Kontos.
+
+Die Ergebnisse und Screenshots habe ich in
+`docs/spec-abgleich.md` dokumentiert.
+
+Dabei wurde auch eine Abweichung festgestellt:
+Ohne verbundenes E-Mail-Konto öffnet sich das
+Weiterleitungsformular, obwohl die Spezifikation
+dieses Verhalten nicht vorsieht.
+
+**Bewertung:**
+
+ChatGPT hat mir geholfen, die Tests den passenden
+OpenSpec-Szenarien zuzuordnen und die Dokumentation
+zu strukturieren.
+
+Die vorgeschlagenen Bewertungen habe ich anhand
+der tatsächlichen Testergebnisse überprüft.
+
+Ein Szenario wurde als "Teilweise" bewertet,
+weil das Verhalten nicht vollständig der Spec entspricht.
+
+Beim Anzeigen von E-Mail-Nachrichten wurde die
+Ausblendung zitierter Texte zusätzlich anhand des
+vorhandenen Codes überprüft.
+
+**Prüfung:**
+
+Die automatisierten Tests wurden mit
+`npm test -- --watch=false` ausgeführt.
+
+Alle 30 Tests waren erfolgreich.
+
+Die manuellen Tests wurden im Browser durchgeführt.
+Die Ergebnisse wurden mit Screenshots festgehalten
+und mit den OpenSpec-Spezifikationen verglichen.
+
+Es wurde kein Programmcode verändert.
+Die E-Mail-Funktionen wurden nur mit Mock-Daten getestet.
+
+**Erkenntnis:**
+
+Ich habe gelernt, dass erfolgreiche automatisierte Tests
+nicht automatisch bedeuten, dass alle Anforderungen erfüllt
+sind.
+
+Durch den Vergleich mit OpenSpec konnte ich genauer
+feststellen, welche Szenarien erfüllt sind und wo
+Abweichungen bestehen.
+
+Die KI war bei der Auswertung und Dokumentation hilfreich,
+aber die Tests und die endgültige Überprüfung habe ich
+selbst durchgeführt.
