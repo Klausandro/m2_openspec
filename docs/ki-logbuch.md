@@ -555,3 +555,51 @@ Abweichungen bestehen.
 Die KI war bei der Auswertung und Dokumentation hilfreich,
 aber die Tests und die endgültige Überprüfung habe ich
 selbst durchgeführt.
+
+
+### Ergänzung – Abschließender Spec-Abgleich (12.12.2026)
+
+Nach den Funktionstests habe ich mit ChatGPT den Spec-Abgleich
+noch einmal vollständig mit den OpenSpec-Szenarien verglichen.
+
+Dabei habe ich festgestellt, dass einige Szenarien in der ersten
+Tabelle fehlten und manche Bewertungen zu streng waren.
+
+Ich habe deshalb die Bewertungen überarbeitet und zwischen
+erfüllten, teilweise erfüllten, nicht umgesetzten und nicht
+geprüften Szenarien unterschieden.
+
+Für die drei Kernfeatures F-02, F-12 und F-13 wurden insgesamt
+19 funktionale Szenarien dokumentiert:
+
+- 16 Szenarien: Ja
+- 2 Szenarien: Teilweise
+- 1 Szenario: Nein
+
+Zusätzlich wurden weitere vorhandene Funktionen und
+nicht-funktionale Anforderungen berücksichtigt.
+
+**Bewertung:**
+
+Die KI hat bei der Vollständigkeitsprüfung und Formulierung
+geholfen. Ich habe die Ergebnisse mit den vorhandenen
+Spezifikationen, dem Code und den bisherigen Tests abgeglichen.
+
+Wichtig war mir, dass ein fehlender Test nicht automatisch
+als fehlgeschlagene Funktion bewertet wird. Außerdem ist
+ein MockBackend laut Aufgabenstellung ausdrücklich erlaubt.
+
+**Prüfung:**
+
+Die Tabelle wurde mit den OpenSpec-Requirements verglichen.
+Bereits durchgeführte Browser- und Unit-Tests wurden als
+Nachweise verwendet. Es wurden keine zusätzlichen
+Funktionstests ausgeführt und keine Änderungen am
+Programmcode vorgenommen.
+
+**Erkenntnis:**
+
+Ich habe gelernt, wie wichtig es ist, vor der Bewertung
+alle Scenarios vollständig zu erfassen und zwischen einem
+tatsächlichen Fehler und einem fehlenden Testnachweis
+zu unterscheiden.

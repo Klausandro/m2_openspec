@@ -1,126 +1,173 @@
-# Spec-Abgleich – M2Chat Prototyp
+# Spec-Abgleich – M2Chat Prototyp (Teil C)
 
-## Manuelle Funktionstests
+**Stand:** 12.12.2026  
+**Prüfung und Dokumentation:** Omar  
+**Grundlage:** `openspec/specs/` auf `main`; implementierter Angular-Prototyp unter `project/`  
+**Testumgebung:** lokaler Browser, Demo-Konten Anna und Ben, simuliertes Backend mit `localStorage`
 
-**Tester:** Omar  
-**Datum:** 11.12.2026 und 12.12.2026  
-**Testumgebung:** Angular-Web-App, lokaler Browser, MockBackend
+## 1. Umfang und Bewertungsmethode
 
-Die folgenden Szenarien wurden mit den OpenSpec-Spezifikationen verglichen.
-Die Tests wurden mit den Demo-Benutzern Anna und Ben durchgeführt.
+Für Teil C wurden die drei bedienbaren Kernfeatures **F-02 (Nachrichten senden, Basismerkmal)**, **F-12 (Chat-Nachricht als E-Mail weiterleiten, Begeisterungsmerkmal)** und **F-13 (E-Mail-Verläufe als Chat nutzen, Begeisterungsmerkmal)** ausgewählt. Alle 19 funktionalen Scenarios der zugehörigen Requirements sind in Abschnitt 2 aufgeführt.
+
+Weitere im Prototyp vorhandene Funktionen (insbesondere F-01, F-09 und F-11) sind in Abschnitt 4 ergänzend abgeglichen. Die drei nicht-funktionalen Prüfszenarien mit Bezug zu F-02 werden in Abschnitt 3 separat behandelt, weil kein Messnachweis vorliegt. Diese Zusatzbereiche werden **nicht** in die Ergebniszahl der 19 funktionalen Kern-Scenarios hineingerechnet. Nicht implementierte Features wie Gruppenanrufe, Mediendateien oder echte Ende-zu-Ende-Verschlüsselung werden **nicht** als fertig umgesetzt dargestellt.
+
+**Bewertung:**
+
+- **Ja:** Das beschriebene Verhalten wurde im Browser oder durch einen passenden erfolgreichen automatisierten Test nachvollzogen; die Anmerkung nennt bei Bedarf die Mock-Einschränkung.
+- **Teilweise:** Ein Teil des geforderten Verhaltens fehlt oder ist bislang nur teilweise nachgewiesen; die Anmerkung unterscheidet diese Fälle.
+- **Nein:** Das beschriebene Verhalten ist im untersuchten Prototyp nicht umgesetzt. **Nicht geprüft** bei ergänzenden Messszenarien bedeutet, dass es keine ausreichende Messung bzw. keinen dokumentierten Test gibt; das ist kein Nachweis eines Fehlverhaltens.
+
+Die Bewertung beruht auf den manuellen Tests vom 11. und 12.12.2026, dem erfolgreichen Testlauf vom 12.12.2026 sowie einer Prüfung der vorhandenen Implementierung und Unit-Tests. **Codeprüfung ist als solche gekennzeichnet und kein ausgeführter manueller Funktionstest.** Das Fehlen eines gezielten End-to-End-Tests wird in den Anmerkungen offengelegt.
+
+## 2. Kernfeatures für Teil C – vollständiger Scenario-Abgleich
+
+### F-02 – Nachrichten senden (Basismerkmal)
 
 | Requirement | Scenario | Erfüllt | Anmerkung |
 |---|---|---|---|
-| Chat-Nachricht senden | Ersten Einzelchat beginnen | Ja | Mit Anna einen Einzelchat mit Ben erstellt und eine Nachricht gesendet. Der Chat wurde in die Chat-Liste aufgenommen. |
-| Chat-Nachricht senden | Chat-Nachricht empfangen | Ja | Mit Ben angemeldet und die zuvor von Anna gesendete Nachricht im Chat überprüft. |
-| Chat-Nachricht senden | Erfolgreich versendete Nachricht anzeigen | Ja | Nach dem Senden wurde der Status „Gesendet“ mit einem grünen Haken angezeigt. |
-| Chat-Nachricht senden | Senden ohne Internetverbindung | Ja | Im Offline-Modus wurde die Nachricht im Chat angezeigt, aber nicht gesendet. |
-| Chat-Nachricht senden | Nicht versendete Nachricht anzeigen | Ja | Die Nachricht erhielt den Status „Nicht gesendet“ mit einem roten Rufzeichen. |
-| Chat-Nachricht senden | Automatisches Senden nach Wiederherstellung der Verbindung | Ja | Nach dem Wechsel auf Online änderte sich der Status automatisch zu „Gesendet“. |
-| Weiterleitung als E-Mail | Chat-Nachricht weiterleiten | Ja | Über „Als E-Mail weiterleiten“ wurde ein Formular mit dem ursprünglichen Nachrichtentext geöffnet. Die Weiterleitung wurde im MockBackend simuliert. |
-| Weiterleitung als E-Mail | Weiterleitung ohne verbundenes E-Mail-Konto | Teilweise | Bei Ben wurde das Weiterleitungsformular trotz fehlendem E-Mail-Konto geöffnet. Erst beim Weiterleiten erschien ein Hinweis und der Versand wurde verhindert. Laut Spec sollte der Entwurf nicht geöffnet werden. |
-| E-Mail-Chat anzeigen | E-Mail-Chat in der Chat-Liste anzeigen | Ja | Nach der Weiterleitung erschien ein eigener E-Mail-Chat mit test@example.com und der Kennzeichnung „E-Mail“. |
-| E-Mail-Chat anzeigen | E-Mails mehrerer verbundener E-Mail-Konten zusammenführen | Ja | Die Demo-Daten enthalten E-Mails über Gmail und Outlook an dieselbe Adresse. Der vorhandene Backend-Test zur Zusammenführung war erfolgreich. |
-| E-Mail-Chat öffnen | E-Mails chronologisch anzeigen | Ja | Die E-Mails von kontakt@firma.at wurden als Nachrichtenblasen angezeigt. Die Sortierung nach Zeitpunkt wurde zusätzlich im MockBackend-Code überprüft. |
-| E-Mail-Chat öffnen | Betreff und Text in der Nachrichtenblase anzeigen | Ja | Betreff und Text wurden korrekt angezeigt. Der zitierte E-Mail-Verlauf wird im MockBackend separat als `zitat` gespeichert und in der Oberfläche nicht angezeigt. Dies wurde anhand der Demo-Daten und des Codes überprüft. |
-| Im E-Mail-Chat antworten | Antwort im E-Mail-Chat verfassen | Ja | Auf eine empfangene E-Mail wurde geantwortet. Der Antworttext erschien als gesendete Nachrichtenblase im E-Mail-Chat. |
-| Im E-Mail-Chat antworten | Antwort mit „Re: “-Betreff über das empfangende E-Mail-Konto versenden | Ja | Die Antwort erhielt den richtigen „Re: “-Betreff. Ein automatisierter Test überprüft die Zuordnung zum ursprünglichen E-Mail-Konto im MockBackend. |
-| Im E-Mail-Chat antworten | Antworten auf E-Mails in einem zusammengeführten E-Mail-Chat | Ja | Eine bestimmte ältere E-Mail wurde gezielt beantwortet. Ohne Auswahl wurde auf die zuletzt empfangene E-Mail geantwortet. |
-| Hinweis vor dem Verbinden eines E-Mail-Kontos | Hinweis vor dem Verbinden anzeigen | Ja | Vor dem Verbinden wurde ein Hinweis zu den betroffenen Daten angezeigt und eine Bestätigung verlangt. |
-| Hinweis vor dem Verbinden eines E-Mail-Kontos | Verbinden nach Bestätigung des Hinweises | Ja | Nach der Bestätigung wurde anna.test@gmail.com zur Liste der simuliert verbundenen Konten hinzugefügt. |
-| Hinweis vor dem Verbinden eines E-Mail-Kontos | Verbinden ohne Bestätigung abgebrochen | Ja | Nach „Ablehnen“ wurde das E-Mail-Konto nicht verbunden. |
+| Chat-Nachricht senden | Ersten Einzelchat beginnen | Ja | Mit Anna Chat mit Ben erstellt; Nachricht wurde angezeigt und der Chat erschien in beiden Konten (Browser, 12.12.). |
+| Chat-Nachricht senden | Chat-Nachricht empfangen | Ja | Nach Anmeldung als Ben war Annas Testnachricht im Chat sichtbar (Browser, 12.12.). |
+| Chat-Nachricht senden | Senden ohne Internetverbindung | Ja | Bei der **simulierten** Einstellung „Offline“ blieb die Nachricht als „Nicht gesendet“ stehen (Browser). Kein echter Netzwerkausfall wurde simuliert. |
+| Chat-Nachricht senden | Automatisches Senden nach Wiederherstellung der Verbindung | Ja | Nach Umschalten des simulierten Verbindungszustands auf „Online“ änderte sich der Status automatisch zu „Gesendet“ (Browser). |
+| Chat-Nachricht senden | Erfolgreich versendete Nachricht anzeigen | Ja | Status „Gesendet“ mit Haken wurde angezeigt (Browser). |
+| Chat-Nachricht senden | Nicht versendete Nachricht anzeigen | Ja | Status „Nicht gesendet“ mit Rufzeichen wurde angezeigt (Browser). |
 
-## Automatisierte Tests
+### F-12 – Chat-Nachrichten als E-Mail weiterleiten (Begeisterungsmerkmal)
 
-**Datum:** 12.12.2026
+| Requirement | Scenario | Erfüllt | Anmerkung |
+|---|---|---|---|
+| Weiterleitung als E-Mail | Chat-Nachricht weiterleiten | Ja | Ein Klick auf „Als E-Mail weiterleiten“ öffnete den Entwurf mit dem Text der Chat-Nachricht; die Weiterleitung wurde im MockBackend erzeugt (Browser). |
+| Weiterleitung als E-Mail | E-Mail-Anhang überschreitet maximale Dateigröße | Nein | Im Weiterleitungsformular gibt es keine Auswahl eines Dateianhangs und keine entsprechende Größenprüfung. Dieses Scenario ist im Prototyp nicht umgesetzt. |
+| Weiterleitung als E-Mail | Weiterleitung ohne verbundenes E-Mail-Konto | Teilweise | Bei Ben öffnete sich der Entwurf zunächst trotzdem. Erst beim Klick auf „Weiterleiten“ wurde die Aktion verhindert und der Hinweis zum Verbinden eines Kontos gezeigt. Laut Spec darf sich kein Entwurf öffnen (Browser, 12.12.). |
+| Weiterleitung als E-Mail | Empfänger ohne verknüpftes E-Mail-Konto | Teilweise | Die Eingabe einer Empfängeradresse ist im Formular möglich. Ein ausdrücklicher Hinweis, dass für den Empfänger keine Adresse verfügbar ist, wird beim Öffnen nicht angezeigt (Oberfläche/Code geprüft). |
 
-**Befehl:**
+### F-13 – E-Mail-Verläufe als Chat nutzen (Begeisterungsmerkmal)
 
-`npm test -- --watch=false`
+| Requirement | Scenario | Erfüllt | Anmerkung |
+|---|---|---|---|
+| E-Mail-Chat anzeigen | E-Mail-Chat in der Chat-Liste anzeigen | Ja | Nach der simulierten Weiterleitung erschien `test@example.com` als eigener Eintrag mit Kennzeichnung „E-Mail“ (Browser). |
+| E-Mail-Chat anzeigen | E-Mail-Chat getrennt vom Chat derselben Person | Ja | Die Chat-Liste rendert normale Chats und E-Mail-Chats in zwei unabhängigen Schleifen als getrennte Einträge; ein E-Mail-Chat trägt zusätzlich die Kennzeichnung „E-Mail“ (Template-Codeprüfung). Kein separater Browser-Test mit demselben Kontakt durchgeführt. |
+| E-Mail-Chat anzeigen | E-Mails mehrerer verbundener E-Mail-Konten zusammenführen | Ja | Ein erfolgreicher Unit-Test prüft drei E-Mails von `kontakt@firma.at` über die beiden Demo-Konten in einem E-Mail-Chat. Die Ansicht zeigt die gemeinsame Unterhaltung (Unit-Test/Browser). |
+| E-Mail-Chat öffnen | E-Mails chronologisch anzeigen | Ja | Die E-Mails erschienen als einzelne Blasen; das MockBackend sortiert sie nach `zeitpunkt` (Browser/Codeprüfung). |
+| E-Mail-Chat öffnen | Betreff und Text in der Nachrichtenblase anzeigen | Ja | Betreff fett, Text darunter. Das separat gespeicherte Feld `zitat` wird im Template nicht angezeigt (Browser/Codeprüfung). |
+| E-Mail-Chat öffnen | Gesendete und empfangene E-Mails ausrichten | Ja | Empfangene E-Mails links, gesendete rechts; im Browser sichtbar und per Template-Klassen umgesetzt. |
+| Im E-Mail-Chat antworten | Antwort im E-Mail-Chat verfassen | Ja | Auf empfangene E-Mail geantwortet; eine gesendete Antwortblase erschien im E-Mail-Chat (Browser; nur Mock-Versand). |
+| Im E-Mail-Chat antworten | Antwort mit „Re: “-Betreff über das empfangende E-Mail-Konto versenden | Ja | „Re: Rückfrage zum Termin“ wurde angezeigt; ein erfolgreicher Unit-Test prüft die ursprüngliche `kontoId` als Versandkonto (Browser/Unit-Test; Mock). |
+| Im E-Mail-Chat antworten | Antworten auf E-Mails in einem zusammengeführten E-Mail-Chat | Ja | Gezielte Antwort auf ältere Mail „Angebot für das Projekt“ hatte deren Betreff; Antwort ohne Auswahl verwendete die zuletzt empfangene E-Mail „Rückfrage zum Termin“ (Browser; Mock). |
 
-**Ergebnis:**
+**Ergebnis der 19 funktionalen Scenarios der drei Kernfeatures:** **16 × Ja, 2 × Teilweise, 1 × Nein**. Abweichungen sind ausdrücklich dokumentiert, nicht als erfüllt umgedeutet.
 
-- 4 Testdateien erfolgreich
-- 30 Tests erfolgreich
-- 0 fehlgeschlagene Tests
+## 3. Nicht-funktionale Prüfungen zu F-02
 
-**Screenshot:** `screenshots/01-automated-tests.png`
+Die folgenden zusätzlichen nicht-funktionalen Scenarios sind im `messaging`-Spec enthalten. Es liegen **Prüfanleitungen**, aber keine belastbaren Messprotokolle vor. Die Einstufung **„Nicht geprüft“** ist keine negative Leistungsmessung. Prüfverfahren stehen in `docs/nfr-pruefung.md`.
 
-Die automatisierten Tests überprüfen unter anderem Nachrichtenversand,
-E-Mail-Funktionen und die Verarbeitung der Mock-Daten.
+| Requirement | Scenario | Erfüllt | Anmerkung |
+|---|---|---|---|
+| Ladezeit der Chat-Liste | Chat-Liste mit 100 Chats anzeigen | Nicht geprüft | Kein dokumentierter Lauf mit 100 Chats und Zeitmessung auf einem Referenzgerät. Zielwert: 2 Sekunden. Nicht nachgewiesen, keine Aussage über tatsächliche Geschwindigkeit. |
+| Ladezeit der Chat-Liste | Ladezeit messen | Nicht geprüft | Keine zehn protokollierten Zeitmessungen mit 100 Chats vorhanden. |
+| Erste Chat-Nachricht nach Registrierung | Zeit bis zur ersten Chat-Nachricht im Usability-Test messen | Nicht geprüft | Kein dokumentierter Test mit fünf Testpersonen; das Kriterium „mindestens 4 von 5 innerhalb 60 Sekunden“ wurde nicht nachgewiesen. |
 
+## 4. Zusätzlich im Prototyp umgesetzte Bereiche
 
-## Screenshots
+Diese Bereiche sind nicht Teil der drei ausgewählten Kernfeatures, im Prototyp aber zumindest teilweise bedienbar vorhanden. Sie werden deshalb transparent mit den zugehörigen OpenSpec-Scenarios abgeglichen. Ein **Mock-Test** ist kein Nachweis echter SMS- oder E-Mail-Provider-Kommunikation.
 
-Die folgenden Screenshots dokumentieren die wichtigsten Funktionen und Testergebnisse des Prototyps.
+### F-01 – Konto, Anmeldung und Profil (account)
 
-### 1. Automatisierte Tests
+| Requirement | Scenario | Erfüllt | Anmerkung |
+|---|---|---|---|
+| M2-Konto registrieren | Registrierung ohne Profilbild | Ja | Ein erfolgreicher Unit-Test registriert einen neuen Demo-Benutzer und meldet ihn an. |
+| M2-Konto registrieren | Registrierung mit Profilbild | Teilweise | Dateiauswahl, Bildvorschau und Speicherung sind implementiert; kein separater erfolgreicher End-to-End-Test mit Profilbild dokumentiert. |
+| M2-Konto registrieren | Benutzername bereits vergeben | Ja | Der Unit-Test bestätigt die Ablehnung einer doppelten Registrierung. |
+| Anmelden | Anmeldung erfolgreich | Ja | Anmeldung mit Anna/Ben im Browser und mit Unit-Test bestätigt. |
+| Anmelden | Falsche Anmeldedaten | Ja | Fehlerbehandlung im Code implementiert; Unit-Tests führen falsche Anmeldungen aus und prüfen den Fehlversuchszähler. |
+| Anmelden | Passwort zurücksetzen nach dem dritten Fehlversuch anbieten | Ja | Der Unit-Test prüft `resetAnbieten` nach drei falschen Versuchen; die Login-Seite zeigt dann den Reset-Link. |
+| Passwort zurücksetzen | Passwort mit SMS-Code zurücksetzen | Ja | Ein erfolgreicher Unit-Test bestätigt Codeprüfung, Passwortänderung und anschließende Anmeldung. SMS-Zustellung ist im erlaubten Mock-Modell durch Anzeige des Testcodes simuliert; keine echte SMS versendet. |
+| Passwort zurücksetzen | Falscher SMS-Code | Ja | Unit-Test bestätigt, dass ein falscher Code das Passwort nicht verändert. |
+| Passwort zurücksetzen | Passwort zurücksetzen direkt am Anmeldebildschirm | Ja | Link „Passwort zurücksetzen“ ist dauerhaft im Login-Template vorhanden (Codeprüfung). |
+| Passwort zurücksetzen | SMS-Code abgelaufen | Ja | Unit-Test mit simuliertem Zeitablauf bestätigt die Ablehnung eines abgelaufenen Codes. |
+| Passwort zurücksetzen | Neuen SMS-Code anfordern | Ja | Im Reset-Formular kann „Neuen Code anfordern“ auch nach Ausgabe eines Codes erneut aufgerufen werden; der Backend-Service erzeugt einen neuen Code mit neuer Gültigkeitsdauer (Codeprüfung). Kein separater Browser-Test protokolliert. |
+| Profil bearbeiten | Profilbild ändern | Teilweise | Bildauswahl und Speichern im Profil vorhanden; kein gezielter Test des neuen Bildes in der Profilansicht dokumentiert. |
+| M2-Konto löschen | M2-Konto löschen | Ja | Unit-Test prüft das Löschen von Konto und Daten im lokalen Speicher sowie die Abmeldung. |
+| M2-Konto löschen | Löschung abbrechen | Ja | Component-Test bestätigt, dass das Konto nach „Abbrechen“ bestehen bleibt. |
+| Passwort-Mindestlänge | Passwort zu kurz bei der Registrierung | Ja | Unit-Test lehnt 9-Zeichen-Passwort ab; Formular zeigt Mindestlänge. |
+| Passwort-Mindestlänge | Passwort mit ausreichender Länge akzeptieren | Ja | Unit-Test akzeptiert genau 10 Zeichen. |
+| Passwort-Mindestlänge | Zu kurzes neues Passwort beim Zurücksetzen | Ja | Unit-Test lehnt neues Passwort unter 10 Zeichen ab. |
+
+### F-09 – E-Mail-Konto verbinden (mail)
+
+| Requirement | Scenario | Erfüllt | Anmerkung |
+|---|---|---|---|
+| E-Mail-Konto verbinden | Verbindung erfolgreich | Ja | Das zusätzliche Konto `anna.test@gmail.com` wurde nach der Bestätigung im Browser sichtbar hinzugefügt. Die Verbindung ist entsprechend der Aufgabenstellung simuliert; kein echtes Gmail-/Outlook-OAuth. |
+| E-Mail-Konto verbinden | Zugriff beim E-Mail-Provider abgelehnt | Teilweise | Beim Ablehnen des internen Datenzugriff-Hinweises wird nichts verbunden (Browser/Component-Test). Eine Ablehnung **durch einen echten E-Mail-Provider** wurde nicht implementiert/getestet. |
+
+### F-11 – E-Mails empfangen und lesen (mail)
+
+| Requirement | Scenario | Erfüllt | Anmerkung |
+|---|---|---|---|
+| E-Mail lesen | Neue E-Mail eingegangen | Ja | Unit-Test erzeugt eine simulierte eingehende Mail und prüft, dass sie im passenden E-Mail-Chat als ungelesen erscheint. |
+| E-Mail lesen | E-Mail öffnen | Teilweise | Im E-Mail-Chat sind Betreff und Inhalt sichtbar, die Gegenstelle steht im Chat-Kopf. Eine gesonderte Anzeige aller Absenderangaben beim Öffnen einer einzelnen E-Mail ist nicht nachgewiesen; kein realer Provider-Abruf. |
+
+### Zusätzliche Datenschutzanforderung beim E-Mail-Verbinden (mail)
+
+| Requirement | Scenario | Erfüllt | Anmerkung |
+|---|---|---|---|
+| Hinweis vor dem Verbinden eines E-Mail-Kontos | Hinweis vor dem Verbinden anzeigen | Ja | Vor dem Hinzufügen erscheint der Hinweis zu den betroffenen Daten; Browser- und Component-Test. |
+| Hinweis vor dem Verbinden eines E-Mail-Kontos | Verbinden nach Bestätigung des Hinweises | Ja | Das zusätzliche Demo-Konto wurde erst nach Bestätigung eingetragen; Browser- und Component-Test. |
+| Hinweis vor dem Verbinden eines E-Mail-Kontos | Verbinden ohne Bestätigung abgebrochen | Ja | Nach „Ablehnen“ wurde das Konto nicht hinzugefügt; Browser- und Component-Test. |
+
+## 5. Automatisierte Tests
+
+**Ausgeführt am:** 12.12.2026  
+**Befehl im Ordner `project`:** `npm test -- --watch=false`
+
+- **4** Testdateien erfolgreich
+- **30** Tests erfolgreich
+- **0** fehlgeschlagene Tests
 
 ![Automatisierte Tests](screenshots/01-automated-tests.png)
 
-### 2. Chat-Nachricht senden (F-02)
+Die grünen Tests belegen nur die darin abgedeckten Funktionen und ersetzen weder die Prüfung aller OpenSpec-Scenarios noch Messungen mit Testpersonen.
+
+## 6. Screenshots – ausgewählte Nachweise
+
+### Chat-Nachricht senden (F-02)
 
 ![Chat-Nachricht senden](screenshots/03-chat-message-sent.png)
 
-### 3. Chat-Nachricht als E-Mail weiterleiten (F-12)
+### E-Mail-Weiterleitungsformular (F-12)
 
 ![E-Mail-Weiterleitung](screenshots/04-email-forwarding-draft.png)
 
-### 4. E-Mail-Chat anzeigen (F-13)
+### E-Mail-Verlauf als Chat (F-13)
 
 ![E-Mail-Chat](screenshots/06-email-chat-conversation.png)
 
-### 5. Auf eine empfangene E-Mail antworten (F-13)
+### Antwort im E-Mail-Chat (F-13)
 
 ![E-Mail-Antwort](screenshots/08-email-reply-sent.png)
 
-### Weitere Nachweise
+**Weitere vorhandene Screenshots:**
 
-- [Weitergeleitete E-Mail im Chat](screenshots/05-email-forwarding-result.png)
+- [Weiterleitung im E-Mail-Chat](screenshots/05-email-forwarding-result.png)
 - [Hinweis zum Datenzugriff](screenshots/10-email-privacy-notice.png)
-- [Weiterleitung ohne verbundenes E-Mail-Konto](screenshots/14-forwarding-without-email-account.png)
+- [Ablehnung des E-Mail-Kontos](screenshots/11-email-privacy-rejected.png)
+- [Konto nach Zustimmung hinzugefügt](screenshots/12-email-privacy-approved.png)
+- [Nachricht bei Ben empfangen](screenshots/13-chat-message-received.png)
+- [Fehlerfall ohne verbundenes E-Mail-Konto](screenshots/14-forwarding-without-email-account.png)
+- [Offline-Nachricht](screenshots/15-offline-message.png)
+- [Nach Online-Umschalten gesendet](screenshots/16-online-message.png)
 
+Die Screenshots sind exemplarische Nachweise. Nicht jeder Code- oder Unit-Test-Fall besitzt einen eigenen Screenshot.
 
-## Beobachtete Abweichungen
+## 7. Festgestellte Abweichungen und Rückkopplung
 
-### 1. Antwortfeld ohne empfangene E-Mail
+**1. Antwortfeld ohne empfangene E-Mail:** In einem E-Mail-Chat mit ausschließlich gesendeten E-Mails bleibt „Antwort schreiben“ sichtbar. Beim Sendeversuch erscheint „Keine empfangene E-Mail zum Antworten vorhanden.“ Dazu wurde `openspec/changes/clarify-email-reply-availability/` vorbereitet und validiert. **Review und Entscheidung des Teams sind offen; der Code wurde hierfür nicht geändert.**
 
-In einem E-Mail-Chat mit ausschließlich gesendeten E-Mails wurde das
-Eingabefeld „Antwort schreiben“ angezeigt.
+**2. Weiterleitung ohne verbundenes E-Mail-Konto:** Bei Ben öffnet sich der Entwurf, obwohl kein Konto verbunden ist. Erst beim Klick auf „Weiterleiten“ wird die Aktion mit Hinweis abgewiesen. Dies widerspricht dem Scenario der F-12-Spezifikation und ist in Abschnitt 2 als „Teilweise“ dokumentiert. Auch hier wurde ohne Teamentscheidung keine Code- oder Spec-Änderung vorgenommen.
 
-Beim Versuch, eine Antwort zu senden, erschien die Fehlermeldung:
+## 8. Einschränkungen und Abschlussstand des Abgleichs
 
-„Keine empfangene E-Mail zum Antworten vorhanden.“
-
-Dazu wurde der Rückkopplungs-Change
-`clarify-email-reply-availability` erstellt.
-
-Review und weitere Vorgehensweise sind noch offen.
-
-### 2. Weiterleitung ohne verbundenes E-Mail-Konto
-
-Das Weiterleitungsformular wurde geöffnet, obwohl Ben kein
-E-Mail-Konto verbunden hatte.
-
-Der Versand wurde zwar verhindert und ein Hinweis angezeigt,
-allerdings erst beim Versuch der Weiterleitung.
-
-Diese Abweichung wurde dokumentiert.
-Eine Entscheidung über eine mögliche Anpassung steht noch aus.
-
-## Noch offene Prüfungen
-
-Weitere implementierte Funktionen und zugehörige OpenSpec-Szenarien
-müssen vor der finalen Abgabe auf Vollständigkeit geprüft werden.
-
-Nicht durchgeführte Tests werden nicht als erfolgreich bewertet.
-
-## Einschränkungen
-
-Der Prototyp verwendet ein MockBackend und speichert Daten lokal im Browser.
-
-E-Mail-Konten, Weiterleitungen und Antworten werden simuliert.
-Ein tatsächlicher Versand über Gmail oder Outlook wurde nicht getestet.
-
-Die Ergebnisse beziehen sich auf die überprüften Funktionen des Prototyps
-und sind kein Nachweis für eine vollständige produktive Implementierung.
+- Die Anwendung verwendet lokale Daten (`localStorage`) und `MockBackend`; es erfolgt **kein echter E-Mail-Versand und keine echte Verbindung zu Gmail/Outlook**. Der Online-/Offline-Schalter simuliert den Verbindungszustand.
+- Das SMS-Verfahren zum Zurücksetzen des Passworts ist simuliert; der Code wird im Browser statt per SMS angezeigt.
+- Nicht ausgewählte und nicht implementierte Features (z. B. Gruppenchat, Medienversand, Sprach- und Videoanrufe, echte Ende-zu-Ende-Verschlüsselung) werden nicht als umgesetzt bewertet. Die ausdrückliche Ausnahme für echte E2EE in Teil C bleibt berücksichtigt.
+- Für Teil C sind damit alle **19 funktionalen Scenarios der drei ausgewählten Kernfeatures** tabellarisch bewertet. Die zusätzlichen umgesetzten Bereiche und die nicht nachgewiesenen F-02-Messscenarios stehen separat. Die Entscheidung über den Rückkopplungs-Change ist **nicht** Bestandteil dieses abgeschlossenen Testprotokolls und wird nach dem Team-Review separat nachgeführt.
