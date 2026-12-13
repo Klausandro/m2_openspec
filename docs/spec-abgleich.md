@@ -1,13 +1,13 @@
 # Spec-Abgleich – M2Chat Prototyp (Teil C)
 
-**Stand:** 12.12.2026  
+**Stand:** 13.12.2026 (aktualisiert nach Rückkopplungs-Change)  
 **Prüfung und Dokumentation:** Omar  
 **Grundlage:** `openspec/specs/` auf `main`; implementierter Angular-Prototyp unter `project/`  
 **Testumgebung:** lokaler Browser, Demo-Konten Anna und Ben, simuliertes Backend mit `localStorage`
 
 ## 1. Umfang und Bewertungsmethode
 
-Für Teil C wurden die drei bedienbaren Kernfeatures **F-02 (Nachrichten senden, Basismerkmal)**, **F-12 (Chat-Nachricht als E-Mail weiterleiten, Begeisterungsmerkmal)** und **F-13 (E-Mail-Verläufe als Chat nutzen, Begeisterungsmerkmal)** ausgewählt. Alle 19 funktionalen Scenarios der zugehörigen Requirements sind in Abschnitt 2 aufgeführt.
+Für Teil C wurden die drei bedienbaren Kernfeatures **F-02 (Nachrichten senden, Basismerkmal)**, **F-12 (Chat-Nachricht als E-Mail weiterleiten, Begeisterungsmerkmal)** und **F-13 (E-Mail-Verläufe als Chat nutzen, Begeisterungsmerkmal)** ausgewählt. Die 19 ursprünglichen funktionalen Scenarios der zugehörigen Requirements sind in Abschnitt 2 aufgeführt. Die zwei am 13.12.2026 per Rückkopplungs-Change ergänzten Scenarios sind separat in Abschnitt 7 bewertet.
 
 Weitere im Prototyp vorhandene Funktionen (insbesondere F-01, F-09 und F-11) sind in Abschnitt 4 ergänzend abgeglichen. Die drei nicht-funktionalen Prüfszenarien mit Bezug zu F-02 werden in Abschnitt 3 separat behandelt, weil kein Messnachweis vorliegt. Diese Zusatzbereiche werden **nicht** in die Ergebniszahl der 19 funktionalen Kern-Scenarios hineingerechnet. Nicht implementierte Features wie Gruppenanrufe, Mediendateien oder echte Ende-zu-Ende-Verschlüsselung werden **nicht** als fertig umgesetzt dargestellt.
 
@@ -55,7 +55,7 @@ Die Bewertung beruht auf den manuellen Tests vom 11. und 12.12.2026, dem erfolgr
 | Im E-Mail-Chat antworten | Antwort mit „Re: “-Betreff über das empfangende E-Mail-Konto versenden | Ja | „Re: Rückfrage zum Termin“ wurde angezeigt; ein erfolgreicher Unit-Test prüft die ursprüngliche `kontoId` als Versandkonto (Browser/Unit-Test; Mock). |
 | Im E-Mail-Chat antworten | Antworten auf E-Mails in einem zusammengeführten E-Mail-Chat | Ja | Gezielte Antwort auf ältere Mail „Angebot für das Projekt“ hatte deren Betreff; Antwort ohne Auswahl verwendete die zuletzt empfangene E-Mail „Rückfrage zum Termin“ (Browser; Mock). |
 
-**Ergebnis der 19 funktionalen Scenarios der drei Kernfeatures:** **16 × Ja, 2 × Teilweise, 1 × Nein**. Abweichungen sind ausdrücklich dokumentiert, nicht als erfüllt umgedeutet.
+**Ergebnis der 19 ursprünglichen funktionalen Scenarios der drei Kernfeatures (vor dem Rückkopplungs-Change):** **16 × Ja, 2 × Teilweise, 1 × Nein**. Abweichungen sind ausdrücklich dokumentiert, nicht als erfüllt umgedeutet.
 
 ## 3. Nicht-funktionale Prüfungen zu F-02
 
@@ -124,6 +124,8 @@ Diese Bereiche sind nicht Teil der drei ausgewählten Kernfeatures, im Prototyp 
 - **30** Tests erfolgreich
 - **0** fehlgeschlagene Tests
 
+**Aktualisierte Prüfung am 13.12.2026 nach dem Rückkopplungs-Change:** 4 Testdateien, **32** Tests erfolgreich, **0** fehlgeschlagen (zwei zusätzliche Komponententests). Die folgende Abbildung zeigt ausdrücklich den älteren Testlauf mit 30 Tests vom 12.12.2026, nicht den neuen Testlauf.
+
 ![Automatisierte Tests](screenshots/01-automated-tests.png)
 
 Die grünen Tests belegen nur die darin abgedeckten Funktionen und ersetzen weder die Prüfung aller OpenSpec-Scenarios noch Messungen mit Testpersonen.
@@ -161,23 +163,22 @@ Die Screenshots sind exemplarische Nachweise. Nicht jeder Code- oder Unit-Test-F
 
 ## 7. Festgestellte Abweichungen und Rückkopplung
 
-**1. Antwortfeld ohne empfangene E-Mail (behoben):** Ursprünglich blieb in einem E-Mail-Chat mit ausschließlich gesendeten E-Mails „Antwort schreiben“ sichtbar; beim Sendeversuch erschien „Keine empfangene E-Mail zum Antworten vorhanden.“ Der Change `openspec/changes/clarify-email-reply-availability/` wurde am 13.12.2026 umgesetzt: Das Antwortformular wird in `project/src/app/pages/chats/chats.ts` nur noch angezeigt, wenn der ausgewählte E-Mail-Chat mindestens eine empfangene E-Mail enthält (neue abgeleitete Zustandsgröße `hatEmpfangeneEmail`). Das bisherige Antwortverhalten bei empfangenen E-Mails bleibt unverändert.
+**1. Antwortfeld ohne empfangene E-Mail (behoben):** Ursprünglich blieb in einem E-Mail-Chat mit ausschließlich gesendeten E-Mails „Antwort schreiben“ sichtbar; beim Sendeversuch erschien „Keine empfangene E-Mail zum Antworten vorhanden.“ Der Change `clarify-email-reply-availability` wurde am 13.12.2026 von Erich Kreuzinger reviewed, im Angular-Prototyp umgesetzt und archiviert unter `openspec/changes/archive/2026-12-13-clarify-email-reply-availability/`. Das Antwortformular in `project/src/app/pages/chats/chats.ts` wird nur noch angezeigt, wenn der ausgewählte E-Mail-Chat mindestens eine empfangene E-Mail enthält (`hatEmpfangeneEmail`). Die bisherige Antwortlogik blieb unverändert.
 
 Ergebnis des Scenario-Abgleichs zum ergänzten Requirement „Im E-Mail-Chat antworten“:
 
 | Scenario | Erfüllt | Anmerkung |
 |---|---|---|
-| Kein Antwortfeld ohne empfangene E-Mail | Ja | Komponententest: Bei einem E-Mail-Chat mit nur gesendeter (weitergeleiteter) E-Mail an `test@example.com` ist `hatEmpfangeneEmail()` `false`, das `@if` blendet das Formular aus. |
-| Antwortfeld bei empfangener E-Mail verfügbar | Ja | Komponententest: Nach simuliertem Eingang einer E-Mail von `news@verein.at` ist `hatEmpfangeneEmail()` `true`, das Formular wird angezeigt. |
-| Antwort auf empfangene E-Mail weiterhin möglich | Ja | Bestehender Backend-Test „Re:“ (`emailAntworten`) bleibt grün; die Antwortlogik wurde nicht verändert. |
+| Kein Antwortfeld ohne empfangene E-Mail | Ja | Neuer Komponententest: Bei einem E-Mail-Chat mit nur gesendeter (weitergeleiteter) E-Mail an `test@example.com` ist `hatEmpfangeneEmail()` `false`. Die Angular-Ansicht zeigt das Formular nur innerhalb von `@if (hatEmpfangeneEmail())` an. |
+| Antwortfeld bei empfangener E-Mail verfügbar | Ja | Neuer Komponententest: Nach simuliertem Eingang einer E-Mail von `news@verein.at` ist `hatEmpfangeneEmail()` `true`. Die Anzeige erfolgt über dieselbe `@if`-Bedingung. |
 
-**Automatisierte Tests nach der Änderung (Ordner `project`, `npm test -- --watch=false`, 13.12.2026):** 4 Testdateien, **32** Tests erfolgreich, 0 fehlgeschlagen (2 neue Tests für die Antwortfeld-Anzeige ergänzt).
+**Prüfung nach der Änderung:** Laut `docs/spec-abgleich.md` im Commit `51fa39f` wurden am 13.12.2026 mit `npm test -- --watch=false` **32 Tests in 4 Dateien erfolgreich** ausgeführt, ohne Fehlschläge. Die beiden neuen Tests prüfen die abgeleitete Zustandsgröße; ein zusätzlicher manueller Browser-Test der geänderten Oberfläche ist nicht gesondert dokumentiert. Die bestehende Backend-Antwortlogik wurde nicht verändert; ihr bisheriger Test blieb grün.
 
-**2. Weiterleitung ohne verbundenes E-Mail-Konto:** Bei Ben öffnet sich der Entwurf, obwohl kein Konto verbunden ist. Erst beim Klick auf „Weiterleiten“ wird die Aktion mit Hinweis abgewiesen. Dies widerspricht dem Scenario der F-12-Spezifikation und ist in Abschnitt 2 als „Teilweise“ dokumentiert. Auch hier wurde ohne Teamentscheidung keine Code- oder Spec-Änderung vorgenommen.
+**2. Weiterleitung ohne verbundenes E-Mail-Konto (weiterhin offen):** Bei Ben öffnet sich der Entwurf, obwohl kein Konto verbunden ist. Erst beim Klick auf „Weiterleiten“ wird die Aktion mit Hinweis abgewiesen. Dies widerspricht dem Scenario der F-12-Spezifikation und ist in Abschnitt 2 als „Teilweise“ dokumentiert. Für diese Abweichung ist im ausgewerteten Stand keine Code- oder Spec-Korrektur nachgewiesen.
 
 ## 8. Einschränkungen und Abschlussstand des Abgleichs
 
 - Die Anwendung verwendet lokale Daten (`localStorage`) und `MockBackend`; es erfolgt **kein echter E-Mail-Versand und keine echte Verbindung zu Gmail/Outlook**. Der Online-/Offline-Schalter simuliert den Verbindungszustand.
 - Das SMS-Verfahren zum Zurücksetzen des Passworts ist simuliert; der Code wird im Browser statt per SMS angezeigt.
 - Nicht ausgewählte und nicht implementierte Features (z. B. Gruppenchat, Medienversand, Sprach- und Videoanrufe, echte Ende-zu-Ende-Verschlüsselung) werden nicht als umgesetzt bewertet. Die ausdrückliche Ausnahme für echte E2EE in Teil C bleibt berücksichtigt.
-- Für Teil C sind damit alle **19 funktionalen Scenarios der drei ausgewählten Kernfeatures** tabellarisch bewertet. Die zusätzlichen umgesetzten Bereiche und die nicht nachgewiesenen F-02-Messscenarios stehen separat. Die Entscheidung über den Rückkopplungs-Change ist **nicht** Bestandteil dieses abgeschlossenen Testprotokolls und wird nach dem Team-Review separat nachgeführt.
+- Für Teil C sind alle **19 ursprünglichen funktionalen Scenarios** der drei ausgewählten Kernfeatures in Abschnitt 2 bewertet (**16 × Ja, 2 × Teilweise, 1 × Nein**). Hinzu kommen **zwei neue Scenarios** aus dem am 13.12.2026 umgesetzten und archivierten Rückkopplungs-Change, beide in Abschnitt 7 als **Ja** bewertet. Zusammen sind damit **21 Scenarios mit 18 × Ja, 2 × Teilweise und 1 × Nein** dokumentiert. Die nicht nachgewiesenen F-02-Messscenarios stehen gesondert in Abschnitt 3.
