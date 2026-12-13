@@ -54,10 +54,10 @@ Quelle: F-06 · Nicht-funktionale Anforderung (Qualität)
 - **THEN** überträgt M2 das Videobild mit mindestens 720p
 
 ### Requirement: Verzögerungsarme Audioübertragung
-M2 MUSS bei Audioanrufen eine maximale Audioübertragungsverzögerung von 500 ms gewährleisten, sofern die Netzwerkverbindung einen Paketverlust von höchstens 1 % und eine Netzwerklatenz von höchstens 100 ms aufweist.
+M2 SHALL bei Sprachanrufen eine Verzögerung der Audioübertragung von höchstens 500 ms einhalten, sofern die Netzwerkverbindung einen Paketverlust von höchstens 1 % und eine Netzwerklatenz von höchstens 100 ms aufweist.
 
 Quelle: F-06 · Nicht-funktionale Anforderung (Qualität)
 
-#### Scenario: Maximale Verzögerung bei Audioanrufen
-- **WHEN** zwei Benutzer:innen einen Audioanruf führen und die Netzwerkverbindung einen Paketverlust von höchstens 1 % sowie eine Netzwerklatenz von höchstens 100 ms aufweist
-- **THEN** darf die Audioübertragungsverzögerung maximal 500 ms betragen
+#### Scenario: Maximale Verzögerung bei Sprachanrufen
+- **WHEN** zwei Benutzer:innen einen Sprachanruf führen, die Netzwerkverbindung einen Paketverlust von höchstens 1 % sowie eine Netzwerklatenz von höchstens 100 ms aufweist und die Verzögerung der Audioübertragung gemessen wird
+- **THEN** beträgt die gemessene Verzögerung der Audioübertragung höchstens 500 ms
