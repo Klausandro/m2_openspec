@@ -326,34 +326,36 @@ type Auswahl =
                 }
               </ul>
 
-              <form
-                [formGroup]="antwortForm"
-                (ngSubmit)="antworten()"
-                class="border-t border-slate-200 p-3"
-              >
-                @if (antwortBetreff(); as betreff) {
-                  <p class="mb-1 text-xs text-slate-500">Antwort — Betreff: {{ betreff }}</p>
-                }
-                <div class="flex gap-2">
-                  <label for="antwort" class="sr-only">Antwort</label>
-                  <input
-                    id="antwort"
-                    type="text"
-                    formControlName="text"
-                    placeholder="Antwort schreiben …"
-                    class="flex-1 rounded-md border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-                  />
-                  <button
-                    type="submit"
-                    class="rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700"
-                  >
-                    Senden
-                  </button>
-                </div>
-                @if (antwortFehler(); as text) {
-                  <p role="alert" class="mt-2 text-sm text-red-700">{{ text }}</p>
-                }
-              </form>
+              @if (hatEmpfangeneEmail()) {
+                <form
+                  [formGroup]="antwortForm"
+                  (ngSubmit)="antworten()"
+                  class="border-t border-slate-200 p-3"
+                >
+                  @if (antwortBetreff(); as betreff) {
+                    <p class="mb-1 text-xs text-slate-500">Antwort — Betreff: {{ betreff }}</p>
+                  }
+                  <div class="flex gap-2">
+                    <label for="antwort" class="sr-only">Antwort</label>
+                    <input
+                      id="antwort"
+                      type="text"
+                      formControlName="text"
+                      placeholder="Antwort schreiben …"
+                      class="flex-1 rounded-md border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                    />
+                    <button
+                      type="submit"
+                      class="rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700"
+                    >
+                      Senden
+                    </button>
+                  </div>
+                  @if (antwortFehler(); as text) {
+                    <p role="alert" class="mt-2 text-sm text-red-700">{{ text }}</p>
+                  }
+                </form>
+              }
             }
             @default {
               <p class="m-auto p-8 text-center text-slate-500">
@@ -396,6 +398,11 @@ export class Chats {
     const a = this.auswahl();
     return a?.kind === 'email' ? this.backend.emailsVon(a.adresse) : [];
   });
+
+  /** Antwortfeld nur anzeigen, wenn im E-Mail-Chat mindestens eine empfangene E-Mail vorhanden ist. */
+  protected readonly hatEmpfangeneEmail = computed(() =>
+    this.emails().some((e) => e.richtung === 'empfangen'),
+  );
 
   protected readonly aktuellerPartner = computed(() => {
     const a = this.auswahl();

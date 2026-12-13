@@ -119,6 +119,14 @@ Quelle: F-13 · Eigene Idee (Übung 2)
 - **WHEN** der Benutzer eine Nachricht im zusammengeführten E-Mail-Chat verfasst, ohne zuvor eine bestimmte E-Mail als Antwort auszuwählen
 - **THEN** versendet M2 die Nachricht als Antwort auf die zuletzt eingegangene E-Mail
 
+#### Scenario: Kein Antwortfeld ohne empfangene E-Mail
+- **WHEN** Benutzer:in einen E-Mail-Chat öffnet, in dem nur gesendete E-Mails vorhanden sind
+- **THEN** zeigt M2 das Eingabefeld „Antwort schreiben“ nicht an
+
+#### Scenario: Antwortfeld bei empfangener E-Mail verfügbar
+- **WHEN** Benutzer:in einen E-Mail-Chat öffnet, in dem mindestens eine empfangene E-Mail vorhanden ist
+- **THEN** zeigt M2 das Eingabefeld „Antwort schreiben“ an
+
 ### Requirement: Hinweis vor dem Verbinden eines E-Mail-Kontos
 M2 SHALL vor dem Verbinden eines E-Mail-Kontos einen Hinweis anzeigen, auf welche Daten M2 zugreift, und das E-Mail-Konto erst nach Bestätigung des Hinweises verbinden.
 

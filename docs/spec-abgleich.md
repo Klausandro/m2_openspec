@@ -161,7 +161,17 @@ Die Screenshots sind exemplarische Nachweise. Nicht jeder Code- oder Unit-Test-F
 
 ## 7. Festgestellte Abweichungen und Rückkopplung
 
-**1. Antwortfeld ohne empfangene E-Mail:** In einem E-Mail-Chat mit ausschließlich gesendeten E-Mails bleibt „Antwort schreiben“ sichtbar. Beim Sendeversuch erscheint „Keine empfangene E-Mail zum Antworten vorhanden.“ Dazu wurde `openspec/changes/clarify-email-reply-availability/` vorbereitet und validiert. **Review und Entscheidung des Teams sind offen; der Code wurde hierfür nicht geändert.**
+**1. Antwortfeld ohne empfangene E-Mail (behoben):** Ursprünglich blieb in einem E-Mail-Chat mit ausschließlich gesendeten E-Mails „Antwort schreiben“ sichtbar; beim Sendeversuch erschien „Keine empfangene E-Mail zum Antworten vorhanden.“ Der Change `openspec/changes/clarify-email-reply-availability/` wurde am 13.12.2026 umgesetzt: Das Antwortformular wird in `project/src/app/pages/chats/chats.ts` nur noch angezeigt, wenn der ausgewählte E-Mail-Chat mindestens eine empfangene E-Mail enthält (neue abgeleitete Zustandsgröße `hatEmpfangeneEmail`). Das bisherige Antwortverhalten bei empfangenen E-Mails bleibt unverändert.
+
+Ergebnis des Scenario-Abgleichs zum ergänzten Requirement „Im E-Mail-Chat antworten“:
+
+| Scenario | Erfüllt | Anmerkung |
+|---|---|---|
+| Kein Antwortfeld ohne empfangene E-Mail | Ja | Komponententest: Bei einem E-Mail-Chat mit nur gesendeter (weitergeleiteter) E-Mail an `test@example.com` ist `hatEmpfangeneEmail()` `false`, das `@if` blendet das Formular aus. |
+| Antwortfeld bei empfangener E-Mail verfügbar | Ja | Komponententest: Nach simuliertem Eingang einer E-Mail von `news@verein.at` ist `hatEmpfangeneEmail()` `true`, das Formular wird angezeigt. |
+| Antwort auf empfangene E-Mail weiterhin möglich | Ja | Bestehender Backend-Test „Re:“ (`emailAntworten`) bleibt grün; die Antwortlogik wurde nicht verändert. |
+
+**Automatisierte Tests nach der Änderung (Ordner `project`, `npm test -- --watch=false`, 13.12.2026):** 4 Testdateien, **32** Tests erfolgreich, 0 fehlgeschlagen (2 neue Tests für die Antwortfeld-Anzeige ergänzt).
 
 **2. Weiterleitung ohne verbundenes E-Mail-Konto:** Bei Ben öffnet sich der Entwurf, obwohl kein Konto verbunden ist. Erst beim Klick auf „Weiterleiten“ wird die Aktion mit Hinweis abgewiesen. Dies widerspricht dem Scenario der F-12-Spezifikation und ist in Abschnitt 2 als „Teilweise“ dokumentiert. Auch hier wurde ohne Teamentscheidung keine Code- oder Spec-Änderung vorgenommen.
 
