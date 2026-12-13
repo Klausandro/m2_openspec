@@ -603,3 +603,30 @@ Ich habe gelernt, wie wichtig es ist, vor der Bewertung
 alle Scenarios vollständig zu erfassen und zwischen einem
 tatsächlichen Fehler und einem fehlenden Testnachweis
 zu unterscheiden.
+
+## Eintrag 14 – 13.12.2026, Erich
+
+**Werkzeug & Modell:** Claude (Claude-App, Modell Claude Opus 5.5)
+
+**Ziel:** Abgabedokument erstellen, Repository vor der Abgabe prüfen, Reflexionen sprachlich korrigieren
+
+**Prompts (Auszug):**
+- „Mach nochmal ein Abgabedokument, in dem nur der Part mal gemacht wird, und arbeite die Iterationsreflexion von mir ein. Bitte nur Rechtschreibung verbessern, inhaltlich so lassen“
+- „Kannst du mir nur die wichtigsten Abweichungen, dnochmal kurz zusammenfassen?“
+- „Check nochmal das Repo, wie mache ich dann den finalen Commit mit dem finalen Tag am besten ohne das ich was ändere ?“
+
+**Ergebnis:**
+- Entwurf des Abgabedokuments (Kapitel 1–3 aus Repository, Proposals und Git-Historie befüllt; Kapitel 5 für Omar freigelassen)
+- Prüfung des Repositorys: fehlender Tag v-final, „MUSS“ statt SHALL in „Verzögerungsarme Audioübertragung“, fehlende Requirement zur Datenauskunft (Art. 15), veraltete Stellen im Spec-Abgleich
+- Rechtschreibkorrektur der Iterationsreflexionen und der Abschlussreflexion
+- Liste der wichtigsten Abweichungen als Grundlage für die Abschlussreflexion
+- openspec validate --all --strict: 5 von 5 Specs fehlerfrei
+
+**Bewertung:**
+- Kapitelstruktur und Inhalte von Kapitel 1–3 übernommen; Kapitel 4 (Qualität und Rückverfolgbarkeit) selbst gestrichen, da laut Angabe nur im Repository gefordert
+- Korrektur der Requirement von Marcel übernommen (SHALL, Glossarbegriff „Sprachanruf“, messbares THEN)
+- Reflexionen: nur Rechtschreibung übernommen, Inhalt bewusst unverändert gelassen
+
+**Prüfung:** Inhalte des Abgabedokuments mit Repository, Proposals und Logbuch abgeglichen; Inhaltsverzeichnis in Word im Browser neu erstellt
+
+**Erkenntnis:** War für die Abschluss Doc und meine schwache Rechtschreibung wichtig 
